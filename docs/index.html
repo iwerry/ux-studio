@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UX Studio — Design de produto para Codex</title>
+<meta name="description" content="Explore 30 comandos de UX e UI com demonstrações interativas e use o UX Studio no Codex.">
+<link rel="stylesheet" href="studio.css">
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header><a class="brand" href="#"><i></i> UX Studio</a>
+<nav><a href="#lab">Comandos</a><a href="UX-Studio.pdf">Manual PDF ↗</a><a href="https://github.com/iwerry/ux-studio">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><small>Design de produto para Codex</small>
+<h1>UX Studio</h1>
+<p>Do primeiro fluxo ao último ajuste de interface. Crie, teste e refine seu site com 30 comandos em português.</p>
+<div class="actions"><a class="primary" href="#install">Instalar a skill ↓</a><a href="#lab">Ver demonstrações</a></div>
+</div>
+<figure><canvas aria-hidden="true"></canvas><button id="pause">Pausar animação</button></figure>
+</section>
+<section id="lab">
+<div class="bar"><h2>Antes e depois</h2><div class="controls"><button id="prev" aria-label="Comando anterior">←</button><select aria-label="Escolha um comando"></select><button id="next" aria-label="Próximo comando">→</button></div></div>
+<div id="tabs" aria-label="Acesso rápido"></div>
+<div id="stage">
+<div id="before" class="pane"></div><div id="after" class="pane"></div>
+<span class="tag">Antes</span><span class="tag right">Depois</span>
+<div id="divider"><b>↔</b></div>
+<input aria-label="Quanto revelar do antes" type="range" min="0" max="100" value="45">
+</div>
+<div class="ends"><button data-position="100">Ver antes</button><span>Arraste a divisória ou use as setas</span><button data-position="0">Ver depois</button></div>
+<div aria-live="polite"><p id="detail"></p></div>
+<div id="audio" hidden><button>Ouvir confirmação</button> <input aria-label="Volume" type="range" value="25"></div>
+<div class="copy"><code id="prompt"></code><button>Copiar</button></div>
+</section>
+<section id="install"><small>Primeiros passos</small><h2>Leve para o Codex.</h2>
+<p>Com Git instalado, execute no terminal em uma pasta de trabalho.</p>
+<select id="os" aria-label="Sistema operacional"><option>Windows · PowerShell</option><option>macOS / Linux</option></select>
+<div class="copy"><code id="shell"></code><button>Copiar</button></div>
+<p>Abra uma nova conversa no projeto. Digite o comando abaixo para iniciar o ciclo completo ou acrescente o objetivo da atualização.</p>
+<div class="copy"><code>$ux-studio init</code><button>Copiar</button></div>
+<ol><li>Diagnóstico do site</li><li>Jornada e objetivo</li><li>Conteúdo e UI</li><li>Implementação</li><li>Revisão e testes</li><li>Entrega</li></ol>
+<a href="UX-Studio.pdf">Consultar o manual completo ↗</a>
+</section>
+</main>
+<footer>UX Studio · Daniel Rodrigues <a href="#">Voltar ao topo ↑</a></footer>
+</body></html>

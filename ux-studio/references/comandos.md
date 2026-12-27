@@ -4,6 +4,7 @@ Com uma chamada sem pedido, mostre as famílias com os comandos principais e um 
 
 | Família | Atalhos | Resultado esperado |
 |---|---|---|
+| Ciclo completo | `init` | [Conduza o site da análise à entrega](init.md), retomando o projeto existente quando houver. |
 | Criar | `planejar` (`shape`), `criar`, `redesenhar`, `variantes` | Planejar, implementar ou explorar conforme o verbo. Para variantes, apresente estruturas com diferenças relevantes para a tarefa. |
 | Avaliar | `criticar` (`critique`), `auditar` (`audit`), `anti-slop` (`revisao_anti_slop`) | Respectivamente, crítica de UX, checagens técnicas e revisão de conteúdo, composição e comportamento. Para `anti-slop`, leia a [referência](revisao-anti-slop.md); edite quando o pedido assim indicar. |
 | Refinar | `refinar`, `tipografia` (`typeset`), `layout`, `cor` (`colorize`), `assinatura` (`signature`) | Trabalhe hierarquia, composição, cor ou um gesto visual reconhecível. Use a referência de Interface. |

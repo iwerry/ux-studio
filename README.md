@@ -2,6 +2,12 @@
 
 Skill de design de produto para Codex, em português. Planeje um fluxo, revise uma interface ou implemente uma mudança no projeto aberto.
 
+[Site oficial e 30 demonstrações interativas](https://iwerry.github.io/ux-studio/)
+
+## Ciclo completo
+
+No projeto aberto, peça `$ux-studio init` ou indique o objetivo, por exemplo `$ux-studio init Atualize o site de reservas e teste no celular`. O agente inspeciona o estado atual, define a jornada, organiza conteúdo e interface, implementa, revisa e entrega. Em uma retomada, reavalia o que falta. A publicação depende de autorização. [Etapas do init](ux-studio/references/init.md)
+
 **[Manual em PDF](docs/UX-Studio.pdf)** · [Comandos e atalhos](ux-studio/references/comandos.md) · [Instruções da skill](ux-studio/SKILL.md)
 
 ## Instalação
@@ -46,7 +52,7 @@ Para receber só o diagnóstico, use `criticar` ou `auditar`. Para aplicar as co
 | Conteúdo e adaptação | `simplificar`, `texto`, `localizar`, `adaptar` |
 | Qualidade de entrega | `finalizar`, `robustez`, `otimizar`, `onboarding` |
 | Sistema e documentação | `documentar`, `tokens`, `handoff`, `sombras` |
-| Movimento e som | `motion`, `som`, `vfx` |
+| Movimento, som e ciclo completo | `init`, `motion`, `som`, `vfx` |
 | Canvas 2D e 3D | `canvas-2d`, `canvas-3d` |
 
 ## Exemplos

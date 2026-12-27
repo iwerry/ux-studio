@@ -15,6 +15,7 @@ Use o idioma do usuário no diálogo e o idioma do público na entrega. Comece p
 
 | Comando | Resultado | Referência |
 |---|---|---|
+| `init` | Criar ou atualizar o site por etapas até a entrega validada | [Ciclo completo](references/init.md) |
 | `planejar` | Jornada, decisões e critérios de aceitação | [Produto e UX](references/produto-ux.md) |
 | `criar` | Interface, protótipo, documento ou redesign no formato pedido | [Produto e UX](references/produto-ux.md) e [Interface](references/interface.md) |
 | `criticar` | Problemas de experiência priorizados e alternativas | [Verificação](references/verificacao.md) |
