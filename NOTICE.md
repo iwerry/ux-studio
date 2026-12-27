@@ -1,3 +1,9 @@
+# UX Studio
+
+Daniel Rodrigues · Apache-2.0
+
+A versão atual é uma reescrita independente. Os créditos abaixo descrevem a versão histórica DesignerX e suas dependências na época.
+
 # Notices and Attribution
 
 ## DesignerX
