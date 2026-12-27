@@ -1,0 +1,296 @@
+[
+  {
+    "name": "init",
+    "aliases": [],
+    "description": "Complete the website cycle",
+    "guide": "references/init.md",
+    "example": "$ux-studio init build a booking flow through confirmation"
+  },
+  {
+    "name": "shape",
+    "aliases": [
+      "planejar"
+    ],
+    "description": "Plan flows and acceptance criteria",
+    "guide": "references/product-ux.md",
+    "example": "$ux-studio shape compare the steps to see availability"
+  },
+  {
+    "name": "create",
+    "aliases": [
+      "criar"
+    ],
+    "description": "Implement a usable interface",
+    "guide": "references/interface.md",
+    "example": "$ux-studio create build a seat picker"
+  },
+  {
+    "name": "redesign",
+    "aliases": [
+      "redesenhar"
+    ],
+    "description": "Replace a visual direction while preserving product contracts",
+    "guide": "references/interface.md",
+    "example": "$ux-studio redesign keep filters when changing weeks"
+  },
+  {
+    "name": "generate",
+    "aliases": [
+      "variantes"
+    ],
+    "description": "Compare structural alternatives",
+    "guide": "references/interface.md",
+    "example": "$ux-studio generate group bookings by room or time"
+  },
+  {
+    "name": "critique",
+    "aliases": [
+      "criticar"
+    ],
+    "description": "Review usability and prioritize improvements",
+    "guide": "references/verification.md",
+    "example": "$ux-studio critique explain the commitment before signup"
+  },
+  {
+    "name": "audit",
+    "aliases": [
+      "auditar"
+    ],
+    "description": "Report reproducible technical findings",
+    "guide": "references/verification.md",
+    "example": "$ux-studio audit test focus after an invalid email"
+  },
+  {
+    "name": "anti-slop",
+    "aliases": [
+      "revisao_anti_slop"
+    ],
+    "description": "Review generic content and unsupported claims",
+    "guide": "references/anti-slop.md",
+    "example": "$ux-studio anti-slop replace hype with event details"
+  },
+  {
+    "name": "refine",
+    "aliases": [
+      "refinar"
+    ],
+    "description": "Improve hierarchy within the current system",
+    "guide": "references/interface.md",
+    "example": "$ux-studio refine highlight totals as quantity changes"
+  },
+  {
+    "name": "typeset",
+    "aliases": [
+      "tipografia"
+    ],
+    "description": "Improve typography and reading",
+    "guide": "references/interface.md",
+    "example": "$ux-studio typeset adjust editorial type size"
+  },
+  {
+    "name": "layout",
+    "aliases": [],
+    "description": "Improve grouping, spacing and structure",
+    "guide": "references/interface.md",
+    "example": "$ux-studio layout compare train departures"
+  },
+  {
+    "name": "colorize",
+    "aliases": [
+      "cor"
+    ],
+    "description": "Give color meaningful semantic roles",
+    "guide": "references/interface.md",
+    "example": "$ux-studio colorize spot low stock without relying on color"
+  },
+  {
+    "name": "signature",
+    "aliases": [
+      "assinatura"
+    ],
+    "description": "Create a recognizable product detail",
+    "guide": "references/interface.md",
+    "example": "$ux-studio signature design a record series"
+  },
+  {
+    "name": "distill",
+    "aliases": [
+      "simplificar"
+    ],
+    "description": "Reduce unnecessary task steps",
+    "guide": "references/product-ux.md",
+    "example": "$ux-studio distill reduce return steps"
+  },
+  {
+    "name": "clarify",
+    "aliases": [
+      "texto"
+    ],
+    "description": "Improve labels, errors and instructions",
+    "guide": "references/content.md",
+    "example": "$ux-studio clarify explain an oversized upload"
+  },
+  {
+    "name": "localize",
+    "aliases": [
+      "localizar"
+    ],
+    "description": "Adapt language and regional formatting",
+    "guide": "references/content.md",
+    "example": "$ux-studio localize format the same invoice for three regions"
+  },
+  {
+    "name": "adapt",
+    "aliases": [
+      "adaptar"
+    ],
+    "description": "Adapt the experience to another surface",
+    "guide": "references/interface.md",
+    "example": "$ux-studio adapt adapt a table to mobile"
+  },
+  {
+    "name": "polish",
+    "aliases": [
+      "finalizar"
+    ],
+    "description": "Complete a focused finishing pass",
+    "guide": "references/verification.md",
+    "example": "$ux-studio polish check the publishing action"
+  },
+  {
+    "name": "harden",
+    "aliases": [
+      "robustez"
+    ],
+    "description": "Handle failure, retry and recovery",
+    "guide": "references/verification.md",
+    "example": "$ux-studio harden recover payment after a lost response"
+  },
+  {
+    "name": "optimize",
+    "aliases": [
+      "otimizar"
+    ],
+    "description": "Improve measured runtime performance",
+    "guide": "references/verification.md",
+    "example": "$ux-studio optimize reserve space while loading"
+  },
+  {
+    "name": "onboard",
+    "aliases": [
+      "onboarding"
+    ],
+    "description": "Guide a first useful action",
+    "guide": "references/product-ux.md",
+    "example": "$ux-studio onboard guide the first product entry"
+  },
+  {
+    "name": "document",
+    "aliases": [
+      "documentar"
+    ],
+    "description": "Record the implemented design system",
+    "guide": "references/delivery.md",
+    "example": "$ux-studio document document search states"
+  },
+  {
+    "name": "extract",
+    "aliases": [
+      "tokens"
+    ],
+    "description": "Extract semantic tokens and components",
+    "guide": "references/interface.md",
+    "example": "$ux-studio extract export semantic design tokens"
+  },
+  {
+    "name": "handoff",
+    "aliases": [],
+    "description": "Deliver implementable specifications and QA criteria",
+    "guide": "references/delivery.md",
+    "example": "$ux-studio handoff specify a testable path"
+  },
+  {
+    "name": "elevation",
+    "aliases": [
+      "sombras"
+    ],
+    "description": "Clarify layers with surface and shadow",
+    "guide": "references/motion.md",
+    "example": "$ux-studio elevation separate editor layers"
+  },
+  {
+    "name": "animate",
+    "aliases": [
+      "motion"
+    ],
+    "description": "Communicate changes through motion",
+    "guide": "references/motion.md",
+    "example": "$ux-studio animate preserve context when opening a detail"
+  },
+  {
+    "name": "sound",
+    "aliases": [
+      "som",
+      "sfx"
+    ],
+    "description": "Design optional audio feedback",
+    "guide": "references/motion.md",
+    "example": "$ux-studio sound confirm export with optional sound"
+  },
+  {
+    "name": "vfx",
+    "aliases": [],
+    "description": "Add purposeful visual effects",
+    "guide": "references/motion.md",
+    "example": "$ux-studio vfx confirm a piece snapping into place"
+  },
+  {
+    "name": "canvas-2d",
+    "aliases": [],
+    "description": "Create procedural drawings and particles",
+    "guide": "references/canvas-2d.md",
+    "example": "$ux-studio canvas-2d control a particle field"
+  },
+  {
+    "name": "canvas-3d",
+    "aliases": [],
+    "description": "Build interactive depth and shaders",
+    "guide": "references/canvas-3d.md",
+    "example": "$ux-studio canvas-3d rotate an object with real depth"
+  },
+  {
+    "name": "bolder",
+    "aliases": [],
+    "description": "Amplify the meaningful focal point",
+    "guide": "references/interface.md",
+    "example": "$ux-studio bolder strengthen the main call to action"
+  },
+  {
+    "name": "quieter",
+    "aliases": [],
+    "description": "Reduce competing emphasis",
+    "guide": "references/interface.md",
+    "example": "$ux-studio quieter reduce competition in a notification"
+  },
+  {
+    "name": "delight",
+    "aliases": [],
+    "description": "Add a useful moment of personality",
+    "guide": "references/interface.md",
+    "example": "$ux-studio delight celebrate a milestone without interruption"
+  },
+  {
+    "name": "overdrive",
+    "aliases": [],
+    "description": "Build ambitious effects with tested fallbacks",
+    "guide": "references/motion.md",
+    "example": "$ux-studio overdrive explore depth with direct control"
+  },
+  {
+    "name": "live",
+    "aliases": [],
+    "description": "Inspect and edit an identified rendered element",
+    "guide": "references/interface.md",
+    "example": "$ux-studio live select an element and edit its text"
+  }
+]

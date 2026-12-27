@@ -1,17 +1,13 @@
-# Canvas 3D · WebGL, GLSL, Three.js e VFX
+# Canvas 3D, WebGL, GLSL and Three.js
 
-Use [Motion](motion.md) para feedback e preferências. Escolha a biblioteca já disponível ou uma implementação adequada ao alvo. Confirme versão e extensões antes de usar APIs. Planeje uma imagem ou vista estática e controles semânticos que preservem a tarefa durante carregamento, falha de GPU ou perda de contexto.
+Confirm library versions and capabilities before choosing APIs. Preserve a meaningful static view and semantic controls for loading or GPU failure.
 
-## Cena e interação
+Frame the model's bounds with room for controls and narrow layouts. Update aspect and projection on resize. Keep near and far planes close enough to preserve depth precision. Define units, axes, materials, lighting and color management consistently.
 
-Enquadre o objeto a partir dos limites do modelo, com margem para controles e formatos estreitos. Ajuste aspecto e matriz de projeção no resize. Aproxime os planos de corte do volume necessário para preservar precisão. Defina escala, origem e eixo vertical coerentes. Use iluminação que revele forma, material e contato com o piso. Verifique espaço de cor de texturas e conversão de saída.
+Connect pointer selection and accessible controls to one state. Convert pointer coordinates relative to the canvas into normalized device coordinates, reversing Y on the web. Distinguish dragging from activation. Offer camera reset and keyboard operation.
 
-Em um configurador, vincule controles acessíveis e seleção por raycasting ao mesmo estado. Converta o ponteiro relativo ao canvas para coordenadas normalizadas entre −1 e 1, invertendo Y na web. Diferencie toque de arraste. Permita restaurar a câmera e selecionar sem girar. Com movimento reduzido, mantenha enquadramentos fixos e controle manual.
+For WebGL, check shader compilation and program linking. Keep coordinate spaces explicit. Update uniforms for time, resolution and interaction without recompiling each frame. Test actual depth occlusion.
 
-## Shaders e efeitos
+In Three.js, share resources appropriately, use instancing for repeated meshes and buffers for particles. Test transparency order and depth writing. Isolate bloom from essential interface text. Measure draw calls, fill rate, texture memory, shadows and post-processing. Render static scenes on demand.
 
-- No WebGL, confira compilação e linkedição, registre logs úteis e valide atributos e uniforms. Em GLSL, mantenha espaços de coordenadas explícitos. Para uma onda radial, corrija o aspecto das UVs centralizadas, calcule distância à frente de onda, suavize a faixa com smoothstep e atenue até desaparecer. Atualize tempo e resolução efetiva sem recompilar por quadro.
-- Em Three.js, compartilhe materiais e geometrias, use instâncias para objetos repetidos e buffers para partículas. Teste ordenação e escrita de profundidade em transparências. Para bloom, isole destaques e compare legibilidade com o passe desligado. Evite aplicar pós-processamento ao texto da interface.
-- Meça custo de preenchimento reduzindo resolução temporariamente. Compare chamadas de desenho, sombras, texturas e pós-processamento. Em cena parada, renderize por demanda. Em animação, use um único ciclo que respeite visibilidade e pausa.
-
-Teste falha de asset, indisponibilidade de WebGL, restauração de contexto, navegação repetida e mudança de orientação. Reconstrua recursos perdidos quando aplicável. Ao sair, remova controles, eventos e ciclos. Libere buffers, geometrias, materiais, texturas e alvos pertencentes à cena quando o último consumidor terminar. Confira estabilização de memória após remontagens.
+Test missing assets, unavailable WebGL, context loss/restoration, repeated mounting and orientation changes. Cancel loops and remove listeners. Release owned buffers, materials, geometry, textures and render targets after the final consumer exits. Avoid claiming WebGL or real 3D for a 2D projection.

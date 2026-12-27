@@ -1,27 +1,32 @@
 # UX Studio
 
-Skill de design de produto para Codex, em português. Planeje um fluxo, revise uma interface ou implemente uma mudança no projeto aberto.
+Product design guidance for coding agents, with a short entry point and focused references loaded when needed.
 
-[Site oficial e 30 demonstrações interativas](https://iwerry.github.io/ux-studio/)
+[Interactive website](https://iwerry.github.io/ux-studio/) · [English PDF manual](docs/UX-Studio.pdf) · [Command reference](ux-studio/references/commands.md)
 
-## Ciclo completo
+## Use
 
-No projeto aberto, peça `$ux-studio init` ou indique o objetivo, por exemplo `$ux-studio init Atualize o site de reservas e teste no celular`. O agente inspeciona o estado atual, define a jornada, organiza conteúdo e interface, implementa, revisa e entrega. Em uma retomada, reavalia o que falta. A publicação depende de autorização. [Etapas do init](ux-studio/references/init.md)
+```text
+$ux-studio init Update the booking flow and test recovery on mobile.
+$ux-studio audit checkout keyboard navigation
+$ux-studio polish the publishing screen
+$ux-studio distill the return flow
+$ux-studio clarify the upload error
+```
 
-**[Manual em PDF](docs/UX-Studio.pdf)** · [Comandos e atalhos](ux-studio/references/comandos.md) · [Instruções da skill](ux-studio/SKILL.md)
+English command names are canonical. Existing Portuguese aliases remain accepted. Instructions and the manual are in English; the agent responds in your language.
 
-## Instalação
+## Install in Codex
 
-Com Git instalado, execute em uma pasta de trabalho no PowerShell para adicionar a skill ao seu perfil do Codex.
+Clone into a working directory, then copy the skill directory into your skills folder.
 
 ```powershell
 git clone https://github.com/iwerry/ux-studio.git
-$skills = Join-Path $env:USERPROFILE '.codex/skills'
-New-Item -ItemType Directory -Force -Path $skills | Out-Null
-Copy-Item -LiteralPath ./ux-studio/ux-studio -Destination $skills -Recurse
+New-Item -ItemType Directory -Force ~/.codex/skills | Out-Null
+Copy-Item ./ux-studio/ux-studio ~/.codex/skills -Recurse
 ```
 
-Em macOS ou Linux, use o terminal.
+On macOS or Linux:
 
 ```sh
 git clone https://github.com/iwerry/ux-studio.git
@@ -29,43 +34,56 @@ mkdir -p ~/.codex/skills
 cp -R ux-studio/ux-studio ~/.codex/skills/
 ```
 
-Se você configurou CODEX_HOME, use a pasta skills desse diretório. Abra uma nova conversa e digite `$ux-studio` para conferir o menu.
+If CODEX_HOME is customized, use its skills directory. Start a new conversation in the project. To update an existing installation, pull this repository and replace the installed ux-studio folder with the current folder. Host-specific installers and verified integrations beyond Codex remain on the [roadmap](ROADMAP.md).
 
-Quem usava o DesignerX instala a nova pasta e passa a chamar `$ux-studio`. A distribuição atual usa Markdown e YAML. O antigo instalador via npm, os hooks e o detector binário pertencem à versão anterior.
+## Commands
 
-## Primeiro pedido
+- `init` — Complete the website cycle.
+- `shape` — Plan flows and acceptance criteria.
+- `create` — Implement a usable interface.
+- `redesign` — Replace a visual direction while preserving product contracts.
+- `generate` — Compare structural alternatives.
+- `critique` — Review usability and prioritize improvements.
+- `audit` — Report reproducible technical findings.
+- `anti-slop` — Review generic content and unsupported claims.
+- `refine` — Improve hierarchy within the current system.
+- `typeset` — Improve typography and reading.
+- `layout` — Improve grouping, spacing and structure.
+- `colorize` — Give color meaningful semantic roles.
+- `signature` — Create a recognizable product detail.
+- `distill` — Reduce unnecessary task steps.
+- `clarify` — Improve labels, errors and instructions.
+- `localize` — Adapt language and regional formatting.
+- `adapt` — Adapt the experience to another surface.
+- `polish` — Complete a focused finishing pass.
+- `harden` — Handle failure, retry and recovery.
+- `optimize` — Improve measured runtime performance.
+- `onboard` — Guide a first useful action.
+- `document` — Record the implemented design system.
+- `extract` — Extract semantic tokens and components.
+- `handoff` — Deliver implementable specifications and QA criteria.
+- `elevation` — Clarify layers with surface and shadow.
+- `animate` — Communicate changes through motion.
+- `sound` — Design optional audio feedback.
+- `vfx` — Add purposeful visual effects.
+- `canvas-2d` — Create procedural drawings and particles.
+- `canvas-3d` — Build interactive depth and shaders.
+- `bolder` — Amplify the meaningful focal point.
+- `quieter` — Reduce competing emphasis.
+- `delight` — Add a useful moment of personality.
+- `overdrive` — Build ambitious effects with tested fallbacks.
+- `live` — Inspect and edit an identified rendered element.
 
-```text
-$ux-studio Redesenhe o checkout no celular. Preserve o carrinho quando a rede cair.
-Teste a recuperação e me diga o que conseguiu verificar.
-```
+## Demonstrations
 
-Para receber só o diagnóstico, use `criticar` ou `auditar`. Para aplicar as correções, inclua esse pedido. Os comandos são instruções para o agente na conversa.
+The site supports English, Spanish and Portuguese, command search and shareable language/command links. Each example has local interaction state. The WebGL example uses real depth testing; the Canvas 2D example draws particles. Forms, downloads and recovery simulations can be exercised directly.
 
-## Guia de comandos
+Examples use fictional data and were authored during the UX Studio development session. They are illustrative fixtures with local state. Independent agent benchmarks remain on the roadmap.
 
-| Tarefa | Comandos |
-|---|---|
-| Criação e estratégia | `planejar`, `criar`, `redesenhar`, `variantes` |
-| Crítica e auditoria | `criticar`, `auditar`, `anti-slop`, `refinar` |
-| Direção visual | `tipografia`, `layout`, `cor`, `assinatura` |
-| Conteúdo e adaptação | `simplificar`, `texto`, `localizar`, `adaptar` |
-| Qualidade de entrega | `finalizar`, `robustez`, `otimizar`, `onboarding` |
-| Sistema e documentação | `documentar`, `tokens`, `handoff`, `sombras` |
-| Movimento, som e ciclo completo | `init`, `motion`, `som`, `vfx` |
-| Canvas 2D e 3D | `canvas-2d`, `canvas-3d` |
+## Verification
 
-## Exemplos
+See [the verification record](docs/verification.md) and [the case study](docs/case-study.md). Automated checks exercise behavior across the three languages and two viewport sizes. Automated accessibility checks complement manual review.
 
-```text
-$ux-studio anti-slop Revise os textos e a composição da página de planos.
-$ux-studio canvas-2d Crie uma capa com partículas e versão estática.
-$ux-studio canvas-3d Monte um configurador de móveis com controle por teclado.
-$ux-studio handoff Documente os estados da busca para o time de QA.
-```
+## License
 
-Os guias orientam o agente a trabalhar com a tecnologia do projeto. Renderização, áudio e testes em dispositivos dependem das ferramentas disponíveis na sessão.
-
-## Autoria
-
-Daniel Rodrigues · [Apache 2.0](LICENSE) · [Créditos e histórico](NOTICE.md)
+Daniel Rodrigues · [Apache 2.0](LICENSE) · [Historical attribution](NOTICE.md)

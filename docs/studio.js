@@ -1,178 +1,1073 @@
-const $ = selector => document.querySelector(selector)
-const examples = `init|atualizar a agenda da clínica|Agenda|Bem-vindo|Conheça todas as nossas soluções.|Saiba mais|Agende uma consulta|Escolha a especialidade e veja os horários disponíveis.|Ver horários|O ciclo começa pelo objetivo da visita e termina testando a reserva, inclusive quando o horário fica indisponível.
-planejar|mapear a escolha do horário|Consulta|Cadastro completo|Preencha seus dados antes de consultar a agenda.|Cadastrar|Primeiro, escolha o horário|Terça, 14h ou 16h. A seguir, informe seus dados.|Escolher 14h|A disponibilidade aparece antes de pedir dados pessoais.
-criar|montar uma página de reservas|Reservas|Agenda em construção|Envie um e-mail para consultar vagas.|Contato|Sala 04 · sexta-feira|Das 10h às 11h · até seis pessoas|Reservar sala|A página reúne horário, capacidade e ação na mesma decisão.
-redesenhar|manter os filtros da agenda|Agenda|Todas as equipes|Segunda-feira · 46 compromissos|Filtrar outra vez|Equipe de produto|Segunda-feira · 4 compromissos · filtro mantido|Próxima semana|O filtro acompanha a troca de semana.
-variantes|comparar formas de escolher salas|Espaços|Por sala|A · 09h, 15h / B · 10h, 15h|Escolher sala|Por horário|15h · Salas A e B disponíveis|Escolher às 15h|Compare a busca por sala com a busca por horário. A escolha depende da prioridade da equipe.
-criticar|revisar a renovação|Assinatura|Tudo pronto!|Seu plano está quase ativo.|Continuar|Renovação mensal|R$ 29 por mês com renovação automática.|Assinar por R$ 29|A crítica identifica uma decisão financeira escondida em um botão genérico.
-auditar|verificar navegação pelo teclado|Cadastro|E-mail inválido|Erro indicado apenas pela borda.|Enviar|Corrija o e-mail|O foco volta ao campo com o erro associado.|Revisar e-mail|A correção ilustrada exige teste de foco e anúncio com leitor de tela no produto real.|signal
-anti-slop|revisar a oferta do catálogo|Acervo|Explore o extraordinário|Desbloqueie um universo de possibilidades.|Descobrir|Discos brasileiros|Busque por artista, selo ou ano de lançamento.|Explorar discos|O texto passa a dizer o que existe no acervo e como encontrar um disco.|cover
-refinar|destacar o preço total|Pedido|Seu carrinho|2 itens, subtotal R$ 70, frete R$ 10.|Avançar|Total de R$ 80|2 itens · R$ 70 + R$ 10 de entrega|Revisar pedido|O valor final ganha prioridade e os componentes continuam visíveis.
-tipografia|dar ritmo à leitura|Revista|O desenho da cidade|Edição de julho. Um passeio pela arquitetura local.|Ler|O desenho da cidade|Edição de julho · Um passeio pela arquitetura local.|Ler reportagem|Um título editorial contrasta com o texto de apoio e separa os níveis de leitura.|type
-layout|reorganizar a ficha de entrega|Envio|Pedido 542 · Centro|Dia 12, Rua Azul 40, 14h às 18h, Centro.|Mais|Dia 12 · 14h às 18h|Rua Azul, 40 · Centro · Pedido 542|Acompanhar entrega|Data e horário ficam juntos para facilitar a consulta.
-cor|distinguir o alerta de estoque|Estoque|Produto 031|Disponível: 2. Mínimo: 8.|Abrir|Estoque baixo|2 unidades restantes · mínimo de 8|Repor produto|A cor recebe um rótulo explícito que também funciona em escala de cinza.|signal
-assinatura|dar identidade ao acervo|Catálogo|Nova edição|Gravações ao vivo em Recife.|Detalhes|LP 074 — Recife|Gravações ao vivo · Série Nordeste|Próximo disco|A faixa de cor e o código de catálogo orientam a navegação entre discos.|cover
-simplificar|reduzir etapas de devolução|Devolução|Informe seus dados|Digite e-mail, número do pedido e data da compra.|Enviar|Pedido 284|Selecione o item que deseja devolver.|Escolher item|Dentro do pedido autenticado, os dados conhecidos deixam de ser solicitados.
-texto|explicar o limite de anexo|Anexo|Falha 413|Erro ao executar a operação.|OK|Arquivo acima de 5 MB|Escolha um arquivo menor e envie novamente.|Trocar arquivo|A mensagem explica o limite e oferece uma saída.
-localizar|adaptar a fatura para PT-BR|Fatura|Due 12/31/2026|Amount: BRL 1,249.90|Pay|Vence em 31/12/2026|Valor de R$ 1.249,90|Pagar fatura|Data, separadores e ação seguem o idioma do público sem alterar o valor.
-adaptar|compactar a navegação no celular|Pedidos|Filtros e classificação|De, até, tipo, situação, ordem e responsável.|Pesquisar|Pedidos recentes|Em trânsito · últimos 7 dias|Editar filtros|Em uma tela estreita, o resumo mantém os filtros aplicados visíveis.
-finalizar|revisar a publicação|Editor|Post pronto|Titulo sem nome - draft|Submit|Rascunho salvo|Adicione um título antes de publicar.|Editar título|A revisão encontra estado incorreto, idioma misturado e ação prematura.
-robustez|tratar queda de rede após pagar|Checkout|Pagamento recusado|Falha na conexão.|Pagar novamente|Aguardando confirmação|A conexão caiu após o envio. Consulte o estado da compra.|Verificar pagamento|Resultado desconhecido pede consulta antes de permitir outra tentativa.
-otimizar|reduzir saltos na galeria|Galeria|Carregando imagens|A lista muda de posição a cada foto.|Aguardar|Galeria de capas|Espaço reservado para cada capa enquanto carrega.|Explorar|Reserve a proporção das imagens e confirme a estabilidade medindo a página real.
-onboarding|ajudar na primeira venda|Minha loja|Nenhum resultado|Não há dados para mostrar.|Fechar|Cadastre seu primeiro item|Comece pelo nome, preço e foto do produto.|Adicionar produto|O estado vazio apresenta uma primeira tarefa possível.
-documentar|registrar os estados da busca|Componentes|Busca|Campo com lupa.|Ver fonte|Busca · sem resultados|Mantenha o termo e ofereça limpar os filtros.|Ver estados|O registro explica o comportamento esperado em um estado específico.
-tokens|extrair as cores de ação|Sistema|#102D30|Cores repetidas em botões e links.|Inspecionar|ação.primária|#102D30 · fundo de botão principal|Ver usos|O token relaciona a cor ao papel do componente.|night
-handoff|especificar a recuperação da busca|QA|Testar filtros|Verificar se funciona.|Concluir|Busca sem resultados|Ao limpar os filtros, mantenha o termo e atualize a lista.|Testar recuperação|A equipe recebe uma condição inicial e um resultado observável.
-sombras|separar o menu da superfície|Editor|Menu de camadas|Camada de texto selecionada.|Mover acima|Menu de camadas|Camada de texto selecionada.|Mover acima|A sombra curta marca contato e a sombra difusa sugere distância da superfície.|lift
-motion|animar a chegada do detalhe|Biblioteca|Detalhe aberto|A ação surge de imediato.|Ler trecho|Detalhe aberto|A ação acompanha a entrada do painel.|Ler trecho|Selecione o comando novamente para repetir a entrada. Com movimento reduzido a ação aparece diretamente.|move
-som|confirmar uma exportação em lote|Exportação|Processo encerrado|12 arquivos exportados.|Abrir pasta|12 arquivos exportados|Confirmação visual com um toque opcional.|Abrir pasta|Use o controle abaixo para experimentar o som. A confirmação continua disponível em silêncio.
-vfx|sinalizar o encaixe da peça|Editor|Posição alterada|Peça na grade.|Continuar|Peça encaixada|Posição alinhada à grade.|Continuar|Um pulso destaca a confirmação. Selecione vfx novamente para repetir.|flash
-canvas-2d|animar partículas na capa|Festival|Órbita|Mostra de ciência e arte.|Programa|Órbita|Mostra de ciência e arte.|Programa|Um campo de partículas se move atrás do título. Use a pausa no topo para congelar a cena.|scene
-canvas-3d|projetar uma forma em perspectiva|Exposição|Geometria|Estudos de volume e movimento.|Visitar|Geometria|Estudos de volume e movimento.|Visitar|A projeção de anéis em perspectiva demonstra profundidade com Canvas 2D. O guia também cobre WebGL e Three.js.|scene`.split('\n').map(row => row.split('|'))
-
-const range = $('#stage input')
-const select = $('.controls select')
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-let paused = reduced.matches
-let current = 0
-let scene
-function split(value) {
-  range.value = value
-  $('.tag').hidden = +range.value < 15
-  $('.right').hidden = +range.value > 85
-  $('#stage').style.setProperty('--split', range.value + '%')
-  range.setAttribute('aria-valuetext', range.value + '% antes, ' + (100-range.value) + '% depois')
+const $ = (selector) => document.querySelector(selector);
+const params = new URLSearchParams(location.search);
+const languages = ["pt", "en", "es"];
+let saved;
+try {
+  saved = localStorage.getItem("ux-language");
+} catch {}
+const lang = [
+  params.get("lang"),
+  saved,
+  navigator.language.slice(0, 2),
+  "en",
+].find((l) => languages.includes(l));
+const locale = ["pt-BR", "en-US", "es-ES"][languages.indexOf(lang)];
+function t(value) {
+  const parts = value.split("|");
+  return parts[languages.indexOf(lang)] ?? parts[0];
 }
-function show(index) {
-  current = (index + examples.length) % examples.length
-  const [name, target, category, oldTitle, oldText, oldAction, title, text, action, detail, style=''] = examples[current]
-  select.selectedIndex = current
-  const tab = $('#tabs').children[current]
-  for (const button of $('#tabs').children) button.setAttribute('aria-pressed',button === tab)
-  $('#tabs').scrollLeft = tab.offsetLeft - $('#tabs').offsetLeft - 32
-  $('#before').innerHTML = `<article><small>${category}</small><strong>${oldTitle}</strong><span>${oldText}</span><em>${oldAction}</em></article>`
-  $('#after').innerHTML = `<article class="${style}">${style==='scene'?'<canvas aria-hidden="true"></canvas>':''}<small>${category}</small><strong>${title}</strong><span>${text}</span><em>${action}</em></article>`
-  $('#detail').textContent = detail
-  $('#prompt').textContent = '$ux-studio ' + name + ' ' + target
-  $('#audio').hidden = name !== 'som'
-  scene = $('.scene canvas')
-  split(innerWidth <= 760 ? 0 : 50)
-  draw()
+function put(selector, value) {
+  $(selector).textContent = t(value);
 }
-examples.forEach(([name], index) => {
-  select.add(new Option(name))
-  const button = document.createElement('button')
-  button.textContent = name
-  button.onclick = () => show(index)
-  $('#tabs').append(button)
-})
-select.onchange = () => show(select.selectedIndex)
-$('#prev').onclick = () => show(current-1)
-$('#next').onclick = () => show(current+1)
-range.oninput = () => split(range.value)
-document.querySelectorAll('[data-position]').forEach(button => button.onclick = () => split(button.dataset.position))
-let audio
-$('#audio button').onclick = async () => {
+function label(selector, value) {
+  $(selector).setAttribute("aria-label", t(value));
+}
+document.documentElement.lang = locale;
+const tagline =
+  "Design de produto para Codex|Product design for Codex|Diseño de producto para Codex";
+document.title = "UX Studio — " + t(tagline);
+put(".hero small", tagline);
+put(
+  ".hero p",
+  "Experimente 35 comandos de UX e UI. Compare as versões e leve o comando para o seu projeto.|Try 35 UX and UI commands. Compare versions and take the prompt into your project.|Prueba 35 comandos de UX y UI. Compara versiones y lleva el comando a tu proyecto.",
+);
+$("meta[name=description]").content = $(".hero p").textContent;
+put("nav a", "Comandos|Commands|Comandos");
+put("nav a:nth-child(2)", "Manual PDF ↗|PDF guide ↗|Manual PDF ↗");
+put(".primary", "Instalar a skill ↓|Install the skill ↓|Instalar la skill ↓");
+put(".actions a:last-child", "Ver demonstrações|Explore demos|Ver demos");
+put("#lab h2", "Antes e depois|Before and after|Antes y después");
+label("#prev", "Comando anterior|Previous command|Comando anterior");
+label("#next", "Próximo comando|Next command|Siguiente comando");
+label("#tabs", "Acesso rápido|Quick access|Acceso rápido");
+label(".controls select", "Comando|Command|Comando");
+put("#install small", "Primeiros passos|Getting started|Primeros pasos");
+put("#install h2", "Leve para o Codex.|Use it in Codex.|Úsalo en Codex.");
+put(
+  "#install p",
+  "Com Git instalado, execute no terminal em uma pasta de trabalho.|With Git installed, run this in a working directory in your terminal.|Con Git instalado, ejecuta esto en una carpeta de trabajo desde la terminal.",
+);
+put(
+  "#install p:last-of-type",
+  "Abra uma conversa no projeto e envie o comando com seu objetivo.|Start a chat in your project and send the command with your goal.|Abre un chat en tu proyecto y envía el comando con tu objetivo.",
+);
+put(
+  "#install a",
+  "Consultar o manual em inglês ↗|Read the full guide (English) ↗|Ver el manual completo (inglés) ↗",
+);
+label("#os", "Sistema operacional|Operating system|Sistema operativo");
+put("footer a", "Voltar ao topo ↑|Back to top ↑|Volver arriba ↑");
+document
+  .querySelectorAll("li")
+  .forEach(
+    (node, i) =>
+      (node.textContent = t(
+        "Diagnóstico,Jornada,Conteúdo e UI,Implementação,Revisão e testes,Entrega|Audit,User journey,Content and UI,Implementation,Review and tests,Delivery|Diagnóstico,Recorrido,Contenido e interfaz,Implementación,Revisión y pruebas,Entrega",
+      ).split(",")[i]),
+  );
+const language = $("#language");
+language.value = lang;
+label("#language", "Idioma|Language|Idioma");
+language.onchange = () => {
   try {
-    audio ||= new AudioContext()
-    await audio.resume()
-    const tone = audio.createOscillator()
-    const level = audio.createGain()
-    const start = audio.currentTime
-    tone.frequency.value = 660
-    level.gain.value = 0
-    level.gain.linearRampToValueAtTime($('#audio input').value * .0015,start+.008)
-    level.gain.linearRampToValueAtTime(0,start+.18)
-    tone.connect(level).connect(audio.destination)
-    tone.start()
-    tone.stop(start+.19)
-  } catch { $('#audio button').textContent = 'Áudio indisponível' }
+    localStorage.setItem("ux-language", language.value);
+  } catch {}
+  const query = new URLSearchParams(location.search);
+  query.set("lang", language.value);
+  location.search = query;
+};
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+put(".skip", "Ir às demonstrações|Skip to demos|Ir a las demos");
+let paused = reduced.matches;
+const demos = [];
+function demo(name, goal, render) {
+  demos.push({ name, goal, render });
 }
-const clone = 'git clone https://github.com/iwerry/ux-studio.git\n'
-$('#os').onchange = () => {
-  $('#shell').textContent = clone + ($('#os').selectedIndex ?
-    'mkdir -p ~/.codex/skills\ncp -R ux-studio/ux-studio ~/.codex/skills/' :
-    'New-Item -ItemType Directory -Force ~/.codex/skills | Out-Null\nCopy-Item ./ux-studio/ux-studio ~/.codex/skills -Recurse')
+const btn = (text, value = 1) =>
+  `<button data-value="${value}">${t(text)}</button>`;
+const heading = (text) => "<h3>" + t(text) + "</h3>";
+const note = (text) => "<p>" + t(text) + "</p>";
+const strip = (items) => '<div class="strip">' + items.join("") + "</div>";
+const badge = (text) => "<small>" + t(text) + "</small>";
+const reset = "Recomeçar|Start over|Reiniciar";
+const back = "Voltar|Back|Volver";
+const next = "Continuar|Continue|Continuar";
+const done = "Concluído|Done|Listo";
+const undo = "Desfazer|Undo|Deshacer";
+const money = (n) =>
+  new Intl.NumberFormat(locale, { style: "currency", currency: "BRL" }).format(
+    n,
+  );
+const choices = (list, active) =>
+  strip(list.map((item, i) => btn((active === i ? "✓ " : "") + t(item), i)));
+const bars = (values) =>
+  '<div class="bars">' +
+  values.map((v) => '<i style="height:' + v + '%"></i>').join("") +
+  "</div>";
+demo(
+  "init",
+  "monte o fluxo de reserva até a confirmação|build a booking flow through confirmation|crea el flujo de reserva hasta la confirmación",
+  (after, s) => {
+    const times = ["09:00", "11:30", "16:00"];
+    if (!after)
+      return (
+        heading("Clínica Sol|Sol Clinic|Clínica Sol") +
+        note(
+          s
+            ? "Seg–Sex · 09–17h|Mon–Fri · 9am–5pm|Lun–Vie · 9–17h"
+            : "Consultas por telefone|Book by phone|Reservas por teléfono",
+        ) +
+        btn(s ? back : "Horário de atendimento|Opening hours|Horario", 1 - s)
+      );
+    return (
+      badge(s > 3 ? "03 / 03" : "01 / 03") +
+      heading(
+        s > 3
+          ? "Reserva confirmada|Booking confirmed|Reserva confirmada"
+          : "Escolha um horário|Pick a time|Elige una hora",
+      ) +
+      (s > 3
+        ? note("14 JUN · " + times[s - 4]) + btn(reset, 0)
+        : strip(
+            times.map((v, i) => btn((s === i + 1 ? "✓ " : "") + v, i + 1)),
+          ) + (s ? btn("Confirmar|Confirm|Confirmar", s + 3) : note("14 JUN")))
+    );
+  },
+);
+demo(
+  "planejar",
+  "compare os passos até consultar as vagas|compare the steps to see availability|compara los pasos para consultar plazas",
+  (a, s) => {
+    const steps = [
+      "Criar conta|Create account|Crear cuenta",
+      "Dados pessoais|Personal info|Datos personales",
+      "Ver vagas|See availability|Ver plazas",
+    ];
+    if (a) steps.reverse();
+    return (
+      "<ol>" +
+      steps
+        .map(
+          (x, i) =>
+            '<li class="' + (i === s ? "active" : "") + '">' + t(x) + "</li>",
+        )
+        .join("") +
+      "</ol>" +
+      note(steps[s].startsWith("Ver") ? "3 vagas|3 places|3 plazas" : "…") +
+      btn(s === 2 ? reset : next, (s + 1) % 3)
+    );
+  },
+);
+demo(
+  "criar",
+  "crie um seletor de assentos|build a seat picker|crea un selector de asientos",
+  (a, s) =>
+    heading("Cine Atlas") +
+    (a
+      ? '<div class="seats">' +
+        Array.from({ length: 12 }, (_, i) =>
+          i === 3 || i === 7
+            ? "<span>×</span>"
+            : btn(s === i + 1 ? "✓" : String(i + 1), i + 1),
+        ).join("") +
+        "</div>"
+      : btn(
+          "Próximo assento|Next seat|Siguiente asiento",
+          s >= 12 ? 1 : [3, 7].includes(s) ? s + 2 : s + 1,
+        )) +
+    note(t("Assento|Seat|Asiento") + " · " + (s || "—")),
+);
+demo(
+  "redesenhar",
+  "preserve o filtro ao mudar de semana|keep filters when changing weeks|conserva el filtro al cambiar de semana",
+  (a, s) =>
+    heading((s & 2 ? "15–21" : "08–14") + " JUN") +
+    btn((s & 1 ? "✓ " : "") + "Design", s ^ 1) +
+    bars(s & 1 ? [20, 40, 15, 35, 50] : [85, 55, 80, 65, 95]) +
+    btn("Trocar semana|Switch week|Cambiar semana", a ? s ^ 2 : (s ^ 2) & 2),
+);
+demo(
+  "variantes",
+  "organize a agenda por sala ou horário|group bookings by room or time|agrupa por sala u hora",
+  (a, s) => {
+    const data = a
+      ? ["09:00 → A", "15:00 → A + B"]
+      : ["A → 09:00 / 15:00", "B → 15:00"];
+    return (
+      heading(
+        a ? "Por horário|By time|Por hora" : "Por sala|By room|Por sala",
+      ) +
+      choices(a ? ["09:00", "15:00"] : ["A", "B"], s) +
+      note(data[s])
+    );
+  },
+);
+demo(
+  "criticar",
+  "revele o compromisso antes da assinatura|explain the commitment before signup|aclara el compromiso antes de suscribir",
+  (a, s) =>
+    badge("PRO") +
+    heading(money(29)) +
+    note(
+      a || s
+        ? "Renovação mensal automática|Automatic monthly renewal|Renovación mensual automática"
+        : "Plano completo|Full plan|Plan completo",
+    ) +
+    btn(
+      s
+        ? back
+        : a
+          ? "Revisar assinatura|Review subscription|Revisar suscripción"
+          : next,
+      1 - s,
+    ) +
+    (s ? note("✓ " + money(348) + t(" / ano| / year| / año")) : ""),
+);
+demo(
+  "auditar",
+  "teste o foco ao enviar um e-mail inválido|test focus after an invalid email|prueba el foco con un correo incorrecto",
+  (a, s) =>
+    '<form><label>E-mail<input type="text" value="ana@" aria-describedby="error-' +
+    a +
+    '"></label><p role="status" id="error-' +
+    a +
+    '"></p><button>' +
+    t("Enviar|Submit|Enviar") +
+    "</button></form>",
+);
+demo(
+  "anti-slop",
+  "substitua promessas por detalhes do evento|replace hype with event details|sustituye promesas por datos del evento",
+  (a, s) =>
+    badge("FEST 26") +
+    heading(
+      a
+        ? "Jazz no parque|Jazz in the park|Jazz en el parque"
+        : "Uma experiência única|A unique experience|Una experiencia única",
+    ) +
+    note(a || s ? "18 JUN · 19:00 · Parque Sol" : "✦ ✦ ✦") +
+    btn(
+      s
+        ? back
+        : a
+          ? "Ver programação|See lineup|Ver programa"
+          : "Saiba mais|Learn more|Más información",
+      1 - s,
+    ) +
+    (s ? note("19:00 — Trio Lua / 20:00 — Ana Luz") : ""),
+);
+demo(
+  "refinar",
+  "destaque o total ao mudar a quantidade|highlight totals as quantity changes|destaca el total al cambiar la cantidad",
+  (a, s) =>
+    badge("Atlas / 01") +
+    choices(["1 ×", "2 ×", "3 ×"], s) +
+    note(money(35 * (s + 1)) + " + " + money(10)) +
+    (a ? heading : note)("Total · " + money(35 * (s + 1) + 10)),
+);
+demo(
+  "tipografia",
+  "ajuste o tamanho do texto editorial|adjust editorial type size|ajusta el tamaño del texto editorial",
+  (a, s) =>
+    '<div style="font-size:' +
+    (16 + 2 * s) +
+    'px">' +
+    badge("VOL. 04") +
+    heading("Cidades à noite|Cities at night|Ciudades de noche") +
+    note(
+      "Na última linha de metrô, a cidade troca de turno.|On the last train, the city changes shifts.|En el último metro, la ciudad cambia de turno.",
+    ) +
+    "</div>" +
+    choices(["A", "A+", "A++"], s),
+);
+demo(
+  "layout",
+  "compare o momento de saída dos trens|compare train departures|compara horarios de salida",
+  (a, s) => {
+    const rows = [
+      ["Porto", "08:12", "04"],
+      ["Aveiro", "07:35", "01"],
+      ["Braga", "09:10", "03"],
+    ];
+    if (s) rows.sort((x, y) => x[1].localeCompare(y[1]));
+    return (
+      btn("Ordenar por hora|Sort by time|Ordenar por hora", 1 - s) +
+      rows
+        .map((r) =>
+          a
+            ? '<div class="rail">' +
+              r.map((x) => "<span>" + x + "</span>").join("") +
+              "</div>"
+            : note(r.join(" / ")),
+        )
+        .join("")
+    );
+  },
+);
+demo(
+  "cor",
+  "identifique estoque baixo sem depender da cor|spot low stock without relying on color|identifica existencias bajas sin depender del color",
+  (a, s) =>
+    heading("Studio Supply") +
+    '<div style="filter:grayscale(' +
+    s +
+    ')">' +
+    ["A4", "A3", "A2"]
+      .map(
+        (v, i) =>
+          '<p style="color:' +
+          (i ? "#006642" : "#a62916") +
+          '">' +
+          v +
+          " · " +
+          [2, 41, 16][i] +
+          (a && !i ? " ⚠ " + t("Repor|Restock|Reponer") : "") +
+          "</p>",
+      )
+      .join("") +
+    "</div>" +
+    btn(s ? "Cor|Color|Color" : "Monocromático|Grayscale|Monocromo", 1 - s),
+);
+demo(
+  "assinatura",
+  "crie uma série visual de discos|design a record series|diseña una serie de discos",
+  (a, s) =>
+    '<div class="sleeve" style="--paper:' +
+    ["#ff8455", "#aacafe", "#f4de75"][s] +
+    '">' +
+    badge("LP / 00" + (s + 1)) +
+    heading(["Recife", "Manaus", "Salvador"][s]) +
+    "</div>" +
+    btn("Próximo disco|Next record|Siguiente disco", (s + 1) % 3),
+);
+
+demo(
+  "distill",
+  "reduza as etapas da devolução|reduce return steps|reduce los pasos de devolución",
+  (a, s) =>
+    heading("Pedido #284|Order #284|Pedido #284") +
+    (s >= (a ? 1 : 3)
+      ? note(
+          "✓ " +
+            t("Devolução solicitada|Return requested|Devolución solicitada"),
+        )
+      : note(
+          a
+            ? "Tênis · tamanho 40|Sneakers · size 40|Zapatillas · talla 40"
+            : [
+                "Número do pedido|Order number|Número de pedido",
+                "Data da compra|Purchase date|Fecha de compra",
+                "Motivo|Reason|Motivo",
+              ][s],
+        )) +
+    btn(s >= (a ? 1 : 3) ? reset : next, s >= (a ? 1 : 3) ? 0 : s + 1),
+);
+demo(
+  "clarify",
+  "explique um upload grande demais|explain an oversized upload|explica un archivo demasiado grande",
+  (a, s) =>
+    heading("Upload") +
+    note(
+      s
+        ? a
+          ? "Arquivo de 2 MB enviado|2 MB file uploaded|Archivo de 2 MB enviado"
+          : "OK"
+        : a
+          ? "8 MB excede o limite de 5 MB|8 MB exceeds the 5 MB limit|8 MB supera el límite de 5 MB"
+          : "Error 413",
+    ) +
+    btn(
+      s
+        ? reset
+        : a
+          ? "Escolher arquivo de 2 MB|Choose a 2 MB file|Elegir archivo de 2 MB"
+          : "OK",
+      1 - s,
+    ),
+);
+demo(
+  "localize",
+  "formate a mesma fatura para três regiões|format the same invoice for three regions|formatea la misma factura para tres regiones",
+  (a, s) =>
+    heading("Fatura #026|Invoice #026|Factura #026") +
+    choices(["Brasil", "USA", "España"], s) +
+    note(
+      a
+        ? new Intl.DateTimeFormat(["pt-BR", "en-US", "es-ES"][s], {
+            dateStyle: "long",
+            timeZone: "UTC",
+          }).format(new Date("2026-12-31"))
+        : "12/31/2026",
+    ) +
+    heading(
+      a
+        ? new Intl.NumberFormat(["pt-BR", "en-US", "es-ES"][s], {
+            style: "currency",
+            currency: "BRL",
+          }).format(1249.9)
+        : "BRL 1,249.90",
+    ),
+);
+demo(
+  "adapt",
+  "adapte a tabela ao celular|adapt a table to mobile|adapta una tabla al móvil",
+  (a, s) =>
+    choices(["360 px", "720 px"], s) +
+    '<div tabindex="0" class="mini-table ' +
+    (a ? "responsive" : "") +
+    '" style="max-width:' +
+    (s ? 450 : 240) +
+    'px">' +
+    [
+      ["Item", "QTY", "Total"],
+      ["Atlas", "2", money(80)],
+      ["Lua", "1", money(35)],
+    ]
+      .map(
+        (r) =>
+          '<div class="rail">' +
+          r.map((x) => "<span>" + x + "</span>").join("") +
+          "</div>",
+      )
+      .join("") +
+    "</div>",
+);
+demo(
+  "polish",
+  "confira a ação de publicar|check the publishing action|revisa la acción de publicar",
+  (a, s) =>
+    heading("Rascunho / 01|Draft / 01|Borrador / 01") +
+    note(s ? "✓ " + t("Publicado|Published|Publicado") : "Atlas Journal") +
+    '<button data-value="' +
+    (1 - s) +
+    '" class="' +
+    (a ? "finished" : "unfinished") +
+    '">' +
+    t(s ? undo : "Publicar|Publish|Publicar") +
+    "</button>",
+);
+demo(
+  "harden",
+  "recupere um pagamento com resposta perdida|recover payment after a lost response|recupera un pago tras perder la respuesta",
+  (a, s) =>
+    heading(
+      s === 0
+        ? "Checkout"
+        : s === 1
+          ? a
+            ? "Confirmando|Confirming|Confirmando"
+            : "Error"
+          : a
+            ? "Pagamento confirmado|Payment confirmed|Pago confirmado"
+            : "2 × " + money(80),
+    ) +
+    note(
+      s === 0
+        ? money(80)
+        : s === 1
+          ? "Conexão perdida após envio|Connection lost after sending|Conexión perdida después del envío"
+          : a
+            ? "1 × " + money(80)
+            : "Cobrança duplicada|Duplicate charge|Cobro duplicado",
+    ) +
+    btn(
+      s === 0
+        ? "Simular perda de resposta|Simulate lost response|Simular respuesta perdida"
+        : s === 1
+          ? a
+            ? "Consultar transação|Check transaction|Consultar transacción"
+            : "Tentar pagar novamente|Try paying again|Volver a pagar"
+          : reset,
+      s === 2 ? 0 : s + 1,
+    ),
+);
+demo(
+  "optimize",
+  "reserve espaço durante o carregamento|reserve space while loading|reserva espacio durante la carga",
+  (a, s) =>
+    heading("Galeria|Gallery|Galería") +
+    '<div class="photo ' +
+    (a || s ? "reserved" : "") +
+    '">' +
+    (s ? "◒" : "") +
+    "</div>" +
+    btn(s ? reset : "Carregar imagem|Load image|Cargar imagen", 1 - s) +
+    note(
+      "A ação mantém sua posição quando o espaço já está reservado.|The action keeps its position when space is reserved.|La acción mantiene su posición cuando el espacio está reservado.",
+    ),
+);
+demo(
+  "onboard",
+  "ajude a cadastrar o primeiro produto|guide the first product entry|guía el primer producto",
+  (a, s) =>
+    heading("Minha loja|My shop|Mi tienda") +
+    (s
+      ? "<label>" +
+        t("Nome do produto|Product name|Nombre del producto") +
+        '<input placeholder="Atlas"></label>'
+      : note(
+          a
+            ? "Comece com um nome e um preço.|Start with a name and a price.|Empieza con un nombre y un precio."
+            : "0 results",
+        )) +
+    btn(
+      s ? back : a ? "Adicionar produto|Add product|Añadir producto" : "＋",
+      1 - s,
+    ),
+);
+demo(
+  "document",
+  "registre os estados da busca|document search states|documenta estados de búsqueda",
+  (a, s) =>
+    choices(
+      ["Inicial|Idle|Inicial", "Vazio|Empty|Vacío", "Erro|Error|Error"],
+      s,
+    ) +
+    heading(
+      t("Busca|Search|Búsqueda") +
+        " / " +
+        t(["Inicial|Idle|Inicial", "Vazio|Empty|Vacío", "Erro|Error|Error"][s]),
+    ) +
+    note(
+      a
+        ? [
+            "Termo preservado ao navegar.|Keep the query during navigation.|Conserva la búsqueda al navegar.",
+            "Mantenha o termo e permita limpar os filtros.|Keep the query and allow clearing filters.|Conserva el término y permite limpiar filtros.",
+            "Permita repetir sem apagar o termo.|Allow retry without clearing the query.|Permite reintentar sin borrar el término.",
+          ][s]
+        : "Componente de busca|Search component|Componente de búsqueda",
+    ) +
+    btn("Exportar ficha|Export spec|Exportar ficha", "download"),
+);
+demo(
+  "extract",
+  "exporte tokens com papéis semânticos|export semantic design tokens|exporta tokens semánticos",
+  (a, s) =>
+    heading("Tokens de design|Design tokens|Tokens de diseño") +
+    choices(["Claro|Light|Claro", "Escuro|Dark|Oscuro"], s) +
+    '<div class="swatches">' +
+    ["#102d30", "#c6fa74", "#f8f9f3"]
+      .map(
+        (c, i) =>
+          '<span style="background:' +
+          c +
+          ";color:" +
+          (i ? "#102d30" : "white") +
+          '">' +
+          (a ? ["action", "accent", "surface"][i] : c) +
+          "</span>",
+      )
+      .join("") +
+    "</div>" +
+    btn("Exportar JSON|Export JSON|Exportar JSON", "download"),
+);
+demo(
+  "handoff",
+  "especifique um caminho testável|specify a testable path|especifica un recorrido verificable",
+  (a, s) =>
+    heading("Busca / QA|Search / QA|Búsqueda / QA") +
+    note(
+      a
+        ? "Dado um filtro sem resultados, ao limpar o filtro, a lista volta e o termo permanece.|Given a filter with no results, clearing it restores results and keeps the query.|Dado un filtro sin resultados, al borrarlo vuelve la lista y se conserva el término."
+        : "Verificar busca|Check search|Verificar búsqueda",
+    ) +
+    btn(
+      s
+        ? "✓ " + t(done)
+        : "Testar recuperação|Test recovery|Probar recuperación",
+      1 - s,
+    ) +
+    (s ? note("Atlas · 12 " + t("resultados|results|resultados")) : ""),
+);
+demo(
+  "elevation",
+  "separe camadas no editor|separate editor layers|separa capas en el editor",
+  (a, s) =>
+    '<div class="editor-surface">' +
+    heading("Atlas canvas") +
+    btn("Abrir menu|Open menu|Abrir menú", 1 - s) +
+    (s
+      ? '<div class="floating ' +
+        (a ? "raised" : "") +
+        '">' +
+        note("Camadas / 01|Layers / 01|Capas / 01") +
+        btn("Fechar|Close|Cerrar", 0) +
+        "</div>"
+      : "") +
+    "</div>",
+);
+demo(
+  "animate",
+  "preserve contexto ao abrir um detalhe|preserve context when opening a detail|conserva contexto al abrir un detalle",
+  (a, s) =>
+    '<div class="motion-tile ' +
+    (s ? "expanded" : "") +
+    '">' +
+    badge("ATLAS") +
+    heading(s ? "Capítulo 01|Chapter 01|Capítulo 01" : "Journal") +
+    "</div>" +
+    btn(s ? back : "Abrir capítulo|Open chapter|Abrir capítulo", 1 - s),
+);
+demo(
+  "sound",
+  "confirme a exportação com áudio opcional|confirm export with optional sound|confirma exportación con sonido opcional",
+  (a, s) =>
+    heading(
+      s
+        ? "✓ " +
+            t("12 arquivos exportados|12 files exported|12 archivos exportados")
+        : "Exportar|Export|Exportar",
+    ) +
+    btn(s ? reset : "Exportar|Export|Exportar", 1 - s) +
+    (a
+      ? '<label><input type="checkbox" class="enable-sound"> ' +
+        t("Ativar som|Enable sound|Activar sonido") +
+        "</label><label>" +
+        t("Volume|Volume|Volumen") +
+        '<input class="volume" type="range" min="0" max="100" value="25"></label>'
+      : ""),
+);
+demo(
+  "vfx",
+  "confirme o encaixe de uma peça|confirm a piece snapping into place|confirma el encaje de una pieza",
+  (a, s) =>
+    '<div class="snap-grid"><div class="piece ' +
+    (s ? "snapped" : "") +
+    '">' +
+    (s ? "✓" : "＋") +
+    "</div></div>" +
+    btn(s ? reset : "Encaixar|Snap into place|Encajar", 1 - s),
+);
+demo(
+  "canvas-2d",
+  "controle um campo de partículas|control a particle field|controla un campo de partículas",
+  (a, s) =>
+    '<canvas class="demo-canvas" aria-label="' +
+    t("Campo de partículas|Particle field|Campo de partículas") +
+    '"></canvas>' +
+    choices(["24", "72", "144"], s) +
+    badge(
+      a
+        ? "Canvas 2D · " + [24, 72, 144][s]
+        : "24 · " + t("estático|static|estático"),
+    ),
+);
+demo(
+  "canvas-3d",
+  "gire um objeto com profundidade real|rotate an object with real depth|gira un objeto con profundidad real",
+  (a, s) =>
+    (a
+      ? '<canvas class="webgl" aria-label="' +
+        t("Cubo 3D|3D cube|Cubo 3D") +
+        '"></canvas>'
+      : '<div class="flat-cube">◇</div>') +
+    btn("Girar 30°|Rotate 30°|Girar 30°", (s + 1) % 12) +
+    note(a ? "WebGL · GLSL" : "2D"),
+);
+demo(
+  "bolder",
+  "aumente a presença da chamada principal|strengthen the main call to action|refuerza la acción principal",
+  (a, s) =>
+    badge("STUDIO / OPEN DAYS") +
+    heading("Crie em conjunto.|Build together.|Crea en equipo.") +
+    note("18–20 JUN") +
+    btn(s ? reset : "Reservar lugar|Reserve a place|Reservar plaza", 1 - s) +
+    (s ? note("✓ " + t("Lugar reservado|Place reserved|Plaza reservada")) : ""),
+);
+demo(
+  "quieter",
+  "reduza competição em uma notificação|reduce competition in a notification|reduce competencia en una notificación",
+  (a, s) =>
+    '<div class="notification">' +
+    heading(
+      s ? "Entrada|Inbox|Bandeja" : "3 " + t("novidades|updates|novedades"),
+    ) +
+    note(
+      a
+        ? "Seu relatório está pronto.|Your report is ready.|Tu informe está listo."
+        : "★ NEW! ★ NEW! ★ NEW!",
+    ) +
+    btn(s ? reset : "Dispensar|Dismiss|Descartar", 1 - s) +
+    "</div>",
+);
+demo(
+  "delight",
+  "celebre uma conquista sem interromper|celebrate a milestone without interruption|celebra un logro sin interrumpir",
+  (a, s) =>
+    '<div class="achievement">' +
+    (s ? "✦" : "○") +
+    "</div>" +
+    heading(s ? "1 / 1" : "0 / 1") +
+    btn(s ? undo : "Concluir tarefa|Complete task|Completar tarea", 1 - s),
+);
+demo(
+  "overdrive",
+  "explore profundidade com controle direto|explore depth with direct control|explora profundidad con control directo",
+  (a, s) =>
+    '<div class="spatial"><div style="transform:rotateY(' +
+    (a ? s * 20 : 0) +
+    "deg) rotateX(" +
+    (a ? 15 : 0) +
+    'deg)">ATLAS<br>DESIGN<br>2027</div></div>' +
+    choices(["0°", "20°", "40°"], s),
+);
+demo(
+  "live",
+  "selecione um elemento e edite seu texto|select an element and edit its text|selecciona un elemento y edita su texto",
+  (a, s) =>
+    '<div class="live-preview">' +
+    heading(s ? "Atlas Studio" : "Sem título|Untitled|Sin título") +
+    "</div>" +
+    (a
+      ? "<label>" +
+        t("Título|Title|Título") +
+        '<input class="live-input" value="' +
+        t(s ? "Atlas Studio" : "Sem título|Untitled|Sin título") +
+        '"></label>'
+      : btn("Abrir arquivo|Open file|Abrir archivo", 1 - s)),
+);
+
+const aliases = {
+  planejar: "shape",
+  criar: "create",
+  redesenhar: "redesign",
+  variantes: "generate",
+  criticar: "critique",
+  auditar: "audit",
+  refinar: "refine",
+  tipografia: "typeset",
+  cor: "colorize",
+  assinatura: "signature",
+  simplificar: "distill",
+  texto: "clarify",
+  localizar: "localize",
+  adaptar: "adapt",
+  finalizar: "polish",
+  robustez: "harden",
+  otimizar: "optimize",
+  onboarding: "onboard",
+  documentar: "document",
+  tokens: "extract",
+  sombras: "elevation",
+  motion: "animate",
+  som: "sound",
+  revisao_anti_slop: "anti-slop",
+};
+demos.forEach((d) => (d.name = aliases[d.name] || d.name));
+const select = $(".controls select");
+const tabs = $("#tabs");
+const surfaces = [$("#before article"), $("#after article")];
+let current = 0;
+let states = [0, 0];
+let destroy = [];
+let frame = 0;
+let phase = 0;
+let last = 0;
+let soundEnabled = false;
+let volume = 0.25;
+let audio;
+function feedback() {
+  if (!soundEnabled) return;
+  try {
+    audio ||= new AudioContext();
+    audio
+      .resume()
+      .then(() => {
+        const oscillator = audio.createOscillator(),
+          gain = audio.createGain();
+        const now = audio.currentTime;
+        oscillator.frequency.value = 660;
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(volume * 0.15, now + 0.008);
+        gain.gain.linearRampToValueAtTime(0, now + 0.16);
+        oscillator.connect(gain).connect(audio.destination);
+        oscillator.start(now);
+        oscillator.stop(now + 0.17);
+      })
+      .catch(() =>
+        put(
+          "#announcement",
+          "Áudio indisponível|Audio unavailable|Audio no disponible",
+        ),
+      );
+  } catch {
+    put(
+      "#announcement",
+      "Áudio indisponível|Audio unavailable|Audio no disponible",
+    );
+  }
 }
-$('#os').onchange()
-document.querySelectorAll('.copy button').forEach(button => {
+function release() {
+  destroy.forEach((fn) => fn());
+  destroy = [];
+}
+function render() {
+  release();
+  const item = demos[current];
+  surfaces.forEach((surface, i) => {
+    surface.dataset.demo = item.name;
+    surface.innerHTML = item.render(!!i, states[i]);
+    const sound = surface.querySelector(".enable-sound");
+    if (sound) {
+      sound.checked = soundEnabled;
+      sound.onchange = () => (soundEnabled = sound.checked);
+      const slider = surface.querySelector(".volume");
+      slider.value = volume * 100;
+      slider.oninput = () => (volume = +slider.value / 100);
+    }
+    const form = surface.querySelector("form");
+    if (form)
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const field = form.querySelector("input");
+        const valid = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(field.value);
+        form.querySelector("[role=status]").textContent = valid
+          ? "✓ " + t("Enviado|Sent|Enviado")
+          : t(
+              i
+                ? "Use um e-mail como ana@example.com.|Use an email such as ana@example.com.|Usa un correo como ana@example.com."
+                : "Error",
+            );
+        if (i) {
+          field.setAttribute("aria-invalid", String(!valid));
+          if (!valid) field.focus();
+        }
+      };
+    const input = surface.querySelector(".live-input");
+    if (input)
+      input.oninput = () =>
+        (surface.querySelector("h3").textContent = input.value);
+    const gl = surface.querySelector(".webgl");
+    if (gl) destroy.push(renderCube(gl, (states[i] * Math.PI) / 6));
+  });
+  draw();
+}
+surfaces.forEach((surface, i) =>
+  surface.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-value]");
+    if (!button) return;
+    const value = button.dataset.value;
+    if (value === "download") {
+      const tokens = {
+        surface: states[i] ? "#102d30" : "#f8f9f3",
+        action: states[i] ? "#c6fa74" : "#102d30",
+        accent: "#c6fa74",
+      };
+      const payload =
+        demos[current].name === "extract"
+          ? JSON.stringify({ tokens }, null, 2)
+          : surface.innerText;
+      const url = URL.createObjectURL(
+        new Blob([payload], { type: "text/plain" }),
+      );
+      const link = document.createElement("a");
+      link.href = url;
+      link.download =
+        demos[current].name +
+        (demos[current].name === "extract" ? ".json" : ".txt");
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      return;
+    }
+    const sound = surface.querySelector(".enable-sound");
+    if (sound) {
+      soundEnabled = sound.checked;
+      volume = +surface.querySelector(".volume").value / 100;
+    }
+    states[i] = +value;
+    const ordinal = [...surface.querySelectorAll("button")].indexOf(button);
+    render();
+    const buttons = surface.querySelectorAll("button");
+    buttons[Math.min(ordinal, buttons.length - 1)]?.focus({
+      preventScroll: true,
+    });
+    if (i && demos[current].name === "sound" && states[i]) feedback();
+  }),
+);
+function show(index) {
+  current = (index + demos.length) % demos.length;
+  states = [0, 0];
+  select.value = demos[current].name;
+  for (const button of tabs.children)
+    button.setAttribute(
+      "aria-pressed",
+      button.dataset.command === select.value,
+    );
+  const active = tabs.querySelector("[aria-pressed=true]");
+  if (active) tabs.scrollLeft = active.offsetLeft - tabs.offsetLeft - 20;
+  const url = new URL(location.href);
+  url.searchParams.set("lang", lang);
+  url.searchParams.set("command", select.value);
+  history.replaceState({}, "", url);
+  $("#detail").textContent = t(demos[current].goal);
+  $("#prompt").textContent =
+    "$ux-studio " + demos[current].name + " " + t(demos[current].goal);
+  render();
+}
+function filter() {
+  const q = $("#search").value.toLocaleLowerCase();
+  for (const button of tabs.children) {
+    const d = demos.find((d) => d.name === button.dataset.command);
+    button.hidden = !(d.name + " " + t(d.goal)).toLocaleLowerCase().includes(q);
+  }
+  $("#no-results").hidden = [...tabs.children].some((b) => !b.hidden);
+}
+demos.forEach((d, index) => {
+  select.add(new Option(d.name, d.name));
+  const button = document.createElement("button");
+  button.dataset.command = d.name;
+  button.textContent = d.name;
+  button.onclick = () => show(index);
+  tabs.append(button);
+});
+$("#search").oninput = filter;
+select.onchange = () => show(demos.findIndex((d) => d.name === select.value));
+$("#prev").onclick = () => show(current - 1);
+$("#next").onclick = () => show(current + 1);
+$("#reset").onclick = () => {
+  states = [0, 0];
+  render();
+};
+put("#reset", reset);
+put("#before-label", "Antes|Before|Antes");
+put("#after-label", "Depois|After|Después");
+put(
+  "#hint",
+  "Exemplos interativos com dados fictícios. Experimente os controles de cada versão.|Interactive examples with fictional data. Try the controls in each version.|Ejemplos interactivos con datos ficticios. Prueba los controles de cada versión.",
+);
+put(
+  "#no-results",
+  "Nenhum comando encontrado.|No commands found.|No se encontraron comandos.",
+);
+label("#search", "Buscar comandos|Search commands|Buscar comandos");
+$("#search").placeholder = t(
+  "Buscar comando ou tarefa…|Search command or task…|Buscar comando o tarea…",
+);
+const range = $("#balance");
+label(
+  "#balance",
+  "Espaço entre as versões|Space between versions|Espacio entre versiones",
+);
+range.oninput = () =>
+  $("#stage").style.setProperty("--balance", range.value + "%");
+put(
+  "#balance-label",
+  "Ajustar comparação|Adjust comparison|Ajustar comparación",
+);
+const clone = "git clone https://github.com/iwerry/ux-studio.git\n";
+$("#os").onchange = () =>
+  ($("#shell").textContent =
+    clone +
+    ($("#os").selectedIndex
+      ? "mkdir -p ~/.codex/skills\ncp -R ux-studio/ux-studio ~/.codex/skills/"
+      : "New-Item -ItemType Directory -Force ~/.codex/skills | Out-Null\nCopy-Item ./ux-studio/ux-studio ~/.codex/skills -Recurse"));
+$("#os").onchange();
+document.querySelectorAll(".copy button").forEach((button) => {
+  button.textContent = t("Copiar|Copy|Copiar");
   button.onclick = async () => {
-    const code = button.previousElementSibling
     try {
-      await navigator.clipboard.writeText(code.textContent)
-      button.textContent = 'Copiado!'
+      await navigator.clipboard.writeText(
+        button.previousElementSibling.textContent,
+      );
+      button.textContent = t("Copiado!|Copied!|¡Copiado!");
     } catch {
-      window.getSelection().selectAllChildren(code)
-      button.textContent = 'Copie a seleção'
+      window.getSelection().selectAllChildren(button.previousElementSibling);
+      button.textContent = t(
+        "Copie a seleção|Copy selection|Copia la selección",
+      );
     }
-    setTimeout(() => button.textContent = 'Copiar',2000)
+    setTimeout(() => (button.textContent = t("Copiar|Copy|Copiar")), 2000);
+  };
+});
+function paint(canvas, particles = false, count = 72, animated = true) {
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight;
+  if (!w || !h) return;
+  const ratio = Math.min(devicePixelRatio, 2);
+  if (
+    canvas.width !== Math.round(w * ratio) ||
+    canvas.height !== Math.round(h * ratio)
+  ) {
+    canvas.width = Math.round(w * ratio);
+    canvas.height = Math.round(h * ratio);
   }
-})
-let phase = 0
-function paint(canvas, particles=false) {
-  const w = canvas.clientWidth
-  const h = canvas.clientHeight
-  if (!w || !h || canvas.getBoundingClientRect().bottom < 0 || canvas.getBoundingClientRect().top > innerHeight) return
-  const ratio = Math.min(devicePixelRatio,2)
-  if (canvas.width !== Math.round(w*ratio) || canvas.height !== Math.round(h*ratio)) {
-    canvas.width = Math.round(w*ratio)
-    canvas.height = Math.round(h*ratio)
-  }
-  const ctx = canvas.getContext('2d')
-  if (!ctx) return
-  ctx.setTransform(ratio,0,0,ratio,0,0)
-  ctx.clearRect(0,0,w,h)
-  ctx.translate(w/2,h/2)
-  ctx.strokeStyle = ctx.fillStyle = '#c6fa74'
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  ctx.translate(w / 2, h / 2);
+  ctx.strokeStyle = ctx.fillStyle = "#c6fa74";
+  const time = animated ? phase : 0;
   if (particles) {
-    for(let i=0;i<140;i++) {
-      const angle = i*2.4 + phase*.3
-      const radius = Math.sqrt(i/140)
-      ctx.beginPath()
-      ctx.arc(w*.5*radius*Math.cos(angle), h*.5*radius*Math.sin(angle),1+i%3,0,Math.PI*2)
-      ctx.fill()
+    for (let i = 0; i < count; i++) {
+      const angle = i * 2.4 + time * 0.3,
+        r = Math.sqrt(i / count);
+      ctx.beginPath();
+      ctx.arc(
+        w * 0.47 * r * Math.cos(angle),
+        h * 0.45 * r * Math.sin(angle),
+        1 + (i % 3),
+        0,
+        Math.PI * 2,
+      );
+      ctx.fill();
     }
-    return
-  }
-  const size = Math.min(w/1.55,h)
-  ctx.scale(size,size)
-  ctx.lineWidth = 1.3/size
-  for(let i=0;i<54;i++) {
-    const t=i/53
-    const z=.96+.16*Math.sin(phase+t*5)
-    ctx.save()
-    ctx.translate((t-.5)*.81,.095*Math.cos(t*5+phase))
-    ctx.rotate(-.53+t*1.1+.36*Math.sin(phase+t*4))
-    ctx.scale(1/z,1/z)
-    ctx.beginPath()
-    ctx.roundRect(-.245,-.28,.49,.56,.115)
-    ctx.stroke()
-    ctx.restore()
+  } else {
+    const size = Math.min(w / 1.55, h);
+    ctx.scale(size, size);
+    ctx.lineWidth = 1.3 / size;
+    for (let i = 0; i < 54; i++) {
+      const t = i / 53;
+      ctx.save();
+      ctx.translate((t - 0.5) * 0.81, 0.095 * Math.cos(t * 5 + time));
+      ctx.rotate(-0.53 + t * 1.1 + 0.36 * Math.sin(time + t * 4));
+      ctx.beginPath();
+      ctx.roundRect(-0.245, -0.28, 0.49, 0.56, 0.115);
+      ctx.stroke();
+      ctx.restore();
+    }
   }
 }
 function draw() {
-  paint($('figure canvas'))
-  if (scene) paint(scene,examples[current][0]==='canvas-2d')
+  paint($("figure canvas"));
+  surfaces.forEach((s, i) => {
+    const c = s.querySelector(".demo-canvas");
+    if (c) paint(c, true, i ? [24, 72, 144][states[i]] : 24, !!i);
+  });
 }
-let frame, last = 0
 function tick(now) {
-  if(now-last>32) {
-    phase += Math.min(now-last,60)*.00055
-    last=now
-    draw()
+  if (now - last > 32) {
+    phase += Math.min(now - last, 60) * 0.00055;
+    last = now;
+    draw();
   }
-  frame=requestAnimationFrame(tick)
+  frame = requestAnimationFrame(tick);
 }
 function playback() {
-  cancelAnimationFrame(frame)
-  $('#pause').textContent = paused ? 'Animar' : 'Pausar animação'
-  if (!paused && !document.hidden) frame=requestAnimationFrame(tick)
-  draw()
+  cancelAnimationFrame(frame);
+  $("#pause").textContent = t(
+    paused
+      ? "Animar|Animate|Animar"
+      : "Pausar animação|Pause animation|Pausar animación",
+  );
+  if (!paused && !document.hidden) frame = requestAnimationFrame(tick);
+  draw();
 }
-$('#pause').onclick = () => {paused=!paused; playback()}
-reduced.onchange = () => {paused=reduced.matches; playback()}
-document.addEventListener('visibilitychange',playback)
-window.addEventListener('resize',draw)
-window.addEventListener('scroll',() => {if(paused) draw()},{passive:true})
-show(0)
-playback()
+$("#pause").onclick = () => {
+  paused = !paused;
+  playback();
+};
+reduced.onchange = () => {
+  paused = reduced.matches;
+  playback();
+};
+document.addEventListener("visibilitychange", playback);
+window.addEventListener("resize", draw);
+const desired = aliases[params.get("command")] || params.get("command");
+show(
+  Math.max(
+    0,
+    demos.findIndex((d) => d.name === desired),
+  ),
+);
+playback();

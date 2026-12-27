@@ -1,0 +1,17 @@
+{
+  "name": "ux-studio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "UX Studio website and skill verification",
+  "scripts": {
+    "test": "node tests/browser.cjs",
+    "test:a11y": "node tests/accessibility.cjs",
+    "check": "node --check docs/studio.js && node --check docs/webgl.js",
+    "test:critical": "node tests/critical.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.58.0",
+    "axe-core": "^4.11.0",
+    "prettier": "^3.8.0"
+  }
+}

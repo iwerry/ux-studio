@@ -1,4 +1,4 @@
 interface:
   display_name: "UX Studio"
-  short_description: "Designer de UX especialista em produto e interfaces"
-  default_prompt: "Use $ux-studio para melhorar o fluxo principal da experiência e verificar o resultado."
+  short_description: "Expert product design, UX/UI and interactive craft"
+  default_prompt: "Use $ux-studio init to improve this product and verify the main user flow."
