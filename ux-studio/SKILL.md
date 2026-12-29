@@ -47,6 +47,7 @@ Choose the mode from the requested surface, not the product, and store it in `PR
 
 - **The brief wins:** Honor pinned aesthetics, eras, materials, fonts, and palettes even when they conflict with a saturated-pattern warning.
 - **Refinement preserves; redesign replaces:** Refinement keeps incumbent identity, behavior, and copy. Redesign keeps product truth and constraints, but treats the old look as evidence and anti-reference.
+- **Proactive Creative Tech:** Never wait for the user to ask for motion, depth, 3D/WebGL, layered shadows, parallax, or micro-interactions. Think like a Creative Technologist + UX/UI Director: propose and ship premium craft automatically (full 3D/parallax/kinetic energy on `Persuade` and `Experience`; crisp tactile depth and purposeful micro-interactions on `Operate` and `Read`, always respecting `prefers-reduced-motion`).
 - **Craft floor & rubric:** Read [Craft Floor](references/craft-floor.md) before any UI edit, and use [Critique Rubric](references/critique-rubric.md) for structured UX reviews.
 
 ## Command groups
