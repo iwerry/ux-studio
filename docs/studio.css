@@ -1294,3 +1294,21 @@ header #language {
   border-radius: 12px;
   overflow: hidden;
 }
+
+
+/* Hero Polish: Clean Hierarchy & No Clipping */
+.hero-canvas-mini {
+  display: none;
+}
+
+.hc-layer {
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.hc-before p,
+.hc-after p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
