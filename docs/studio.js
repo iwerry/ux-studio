@@ -54,9 +54,12 @@ put(
   "Abra uma conversa no projeto e envie o comando com seu objetivo.|Start a chat in your project and send the command with your goal.|Abre un chat en tu proyecto y envía el comando con tu objetivo.",
 );
 put(
-  "#install a",
+  "#install-guide",
   "Consultar o manual em inglês ↗|Read the full guide (English) ↗|Ver el manual completo (inglés) ↗",
 );
+put("#codex-status", "Guia de instalação abaixo|Installation guide below|Guía de instalación abajo");
+document.querySelectorAll(".agent-planned").forEach(node => node.textContent = t("Integração no roadmap|Integration on the roadmap|Integración en la hoja de ruta"));
+label(".agent-list", "Agentes de programação com IA|AI coding agents|Agentes de programación con IA");
 label("#os", "Sistema operacional|Operating system|Sistema operativo");
 put("footer a", "Voltar ao topo ↑|Back to top ↑|Volver arriba ↑");
 document

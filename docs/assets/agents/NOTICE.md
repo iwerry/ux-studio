@@ -1,0 +1,1 @@
+Agent marks identify their respective products; no endorsement is implied. OpenAI mark identifies Codex by OpenAI. SVG sources: https://github.com/lobehub/lobe-icons/tree/master/packages/static-svg/icons (openai.svg, claude.svg, cursor.svg). Upstream project: MIT license; trademarks remain with their respective owners.
