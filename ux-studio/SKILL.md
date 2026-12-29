@@ -29,7 +29,16 @@ Load only the references needed for the task.
 
 ## Working loop
 
-1. Inspect the brief, current product and project instructions. Reuse valid components and context. Separate evidence from assumptions and resolve only consequential ambiguity.
-2. Define the main task, success condition and relevant failure states. Choose a direction suited to the audience. Explore alternatives where they resolve a real design decision.
-3. Deliver the requested level of work. Preserve the stack and valid behavior. Planning, critique and audit produce analysis unless the request includes implementation. Connect controls to actual outcomes.
-4. Inspect the result in its destination format. Apply a focused anti-slop review, verify meaningful behaviors and correct in-scope problems. State actual checks, fictional data and remaining verification limits.
+1. **Read context & detect stack**: Check for `PRODUCT.md` (or `.ux-studio/PRODUCT.md`) and project instructions first. Detect the active engine or framework (Vanilla HTML/CSS/JS, React/Next.js, Vue/Nuxt, Svelte, Astro, Tailwind, Three.js/WebGL, Unity WebGL, WordPress, etc.) and adapt all output to that stack without forcing a rewrite. Reuse valid components and separate evidence from assumptions.
+2. **Define task & direction**: Define the main user task, success condition and relevant failure states. If `PRODUCT.md` is missing or key decisions are unresolved, run [init](references/init.md) discovery to ask the right questions and lock the direction.
+3. **Deliver at the right level**: Preserve the stack and valid behavior. Planning, critique and audit produce analysis unless implementation is requested. Connect all controls to real outcomes.
+4. **Verify & anti-slop**: Inspect the result in its destination format. Apply a focused anti-slop review, verify meaningful behaviors (keyboard, focus, contrast, responsive layout) and correct in-scope problems. State actual checks, fictional data and remaining verification limits.
+
+## Command groups
+
+- **System**: `init`, `extract`, `document`, `live`, `generate`
+- **Create**: `shape`, `create`, `redesign`
+- **Evaluate**: `critique`, `audit`, `anti-slop`
+- **Refine**: `refine`, `typeset`, `layout`, `colorize`, `animate`, `delight`, `bolder`, `quieter`, `overdrive`
+- **Simplify**: `distill`, `clarify`, `adapt`
+- **Harden**: `polish`, `optimize`, `harden`, `onboard`

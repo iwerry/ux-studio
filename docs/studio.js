@@ -1074,3 +1074,80 @@ show(
   ),
 );
 playback();
+
+
+// Interactive Studio Console & UX Score Game
+(() => {
+  const consoleEl = document.getElementById("console");
+  if (!consoleEl) return;
+
+  const scoreEl = document.getElementById("ux-score");
+  const barH = document.getElementById("bar-h");
+  const barC = document.getElementById("bar-c");
+  const barL = document.getElementById("bar-l");
+  const barR = document.getElementById("bar-r");
+  const cmdSelect = document.querySelector("#lab select");
+  const pads = Array.from(consoleEl.querySelectorAll(".pad"));
+  const faders = Array.from(consoleEl.querySelectorAll(".fader input[type='range']"));
+
+  const activated = new Set(["typeset"]);
+
+  function updateScore() {
+    const faderAvg =
+      faders.reduce((sum, input) => sum + Number(input.value), 0) /
+      Math.max(1, faders.length);
+    const padBonus = Math.min(35, activated.size * 5);
+    const total = Math.min(100, Math.round(35 + faderAvg * 0.35 + padBonus));
+
+    if (scoreEl) scoreEl.textContent = String(total);
+    if (barH) barH.textContent = `${Math.min(100, Math.round(38 + total * 0.62))}%`;
+    if (barC) barC.textContent = `${Math.min(100, Math.round(42 + total * 0.58))}%`;
+    if (barL) barL.textContent = `${Math.min(100, Math.round(35 + total * 0.65))}%`;
+    if (barR) barR.textContent = `${Math.min(100, Math.round(40 + total * 0.6))}%`;
+  }
+
+  function selectCommand(cmd) {
+    if (!cmdSelect || !cmd) return;
+    const option = Array.from(cmdSelect.options).find(
+      (opt) => opt.value.toLowerCase() === cmd.toLowerCase()
+    );
+    if (option) {
+      cmdSelect.value = option.value;
+      cmdSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  }
+
+  pads.forEach((pad) => {
+    pad.addEventListener("click", () => {
+      pads.forEach((p) => {
+        p.classList.remove("active");
+        const led = p.querySelector(".led");
+        if (led) led.classList.remove("on");
+      });
+      pad.classList.add("active");
+      const led = pad.querySelector(".led");
+      if (led) led.classList.add("on");
+      const cmd = pad.dataset.cmd;
+      if (cmd) {
+        activated.add(cmd);
+        selectCommand(cmd);
+      }
+      updateScore();
+    });
+  });
+
+  faders.forEach((input) => {
+    input.addEventListener("input", () => {
+      const led = input.parentElement?.querySelector(".led");
+      if (led) led.classList.toggle("on", Number(input.value) >= 50);
+      const cmd = input.dataset.cmd;
+      if (cmd && Number(input.value) >= 50) {
+        activated.add(cmd);
+        selectCommand(cmd);
+      }
+      updateScore();
+    });
+  });
+
+  updateScore();
+})();

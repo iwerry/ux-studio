@@ -6,7 +6,7 @@
     <title>UX Studio — Product design for Codex</title>
     <meta
       name="description"
-      content="Try 35 UX and UI commands through interactive examples."
+      content="UX Studio · Product design skill for Codex. UX/UI, accessibility, anti-slop review, motion and 2D and 3D Canvas. Developed by Daniel Rodrigues."
     />
     <meta property="og:title" content="UX Studio — Design you can try" />
     <meta
@@ -39,21 +39,100 @@
     <main>
       <section class="hero">
         <div>
-          <small>Product design for Codex</small>
+          <small>UX Studio · Product design skill for Codex</small>
           <h1>Better decisions.<br />Better interfaces.</h1>
           <p>
-            Try 35 UX and UI commands. Compare versions and take the prompt into
-            your project.
+            UX/UI, accessibility, anti-slop review, motion and 2D &amp; 3D Canvas.
+            Play the interactive console, test 35 commands, and run
+            <code>$ux-studio init</code> in any stack.
           </p>
           <div class="actions">
-            <a class="primary" href="#install">Install the skill ↓</a
-            ><a href="#lab">Explore demos</a>
+            <a class="primary" href="#console">Play Studio Console ↓</a
+            ><a href="#install">Install the skill</a>
           </div>
         </div>
         <figure>
           <canvas aria-hidden="true"></canvas
           ><button id="pause">Pause animation</button>
         </figure>
+      </section>
+      <section id="console" aria-label="Interactive UX Studio Console">
+        <div class="console-top">
+          <div>
+            <small>Interactive UX Game</small>
+            <h2>Tune the interface. Beat the slop.</h2>
+          </div>
+          <div class="scoreboard" aria-live="polite">
+            <div class="score-pill">
+              <span class="led on"></span>
+              <span>UX SCORE</span>
+              <strong id="ux-score">42</strong><span class="score-max">/100</span>
+            </div>
+            <div class="score-bars">
+              <span title="Hierarchy">H <b id="bar-h">40%</b></span>
+              <span title="Contrast">C <b id="bar-c">45%</b></span>
+              <span title="Clarity">L <b id="bar-l">38%</b></span>
+              <span title="Craft">R <b id="bar-r">44%</b></span>
+            </div>
+          </div>
+        </div>
+        <div class="console-grid">
+          <div class="pad-bank">
+            <span class="bank-label">SYSTEM</span>
+            <div class="pads">
+              <button type="button" class="pad" data-cmd="init"><i class="led"></i><span>init</span></button>
+              <button type="button" class="pad" data-cmd="extract"><i class="led"></i><span>extract</span></button>
+              <button type="button" class="pad" data-cmd="document"><i class="led"></i><span>document</span></button>
+              <button type="button" class="pad" data-cmd="live"><i class="led"></i><span>live</span></button>
+              <button type="button" class="pad" data-cmd="generate"><i class="led"></i><span>generate</span></button>
+            </div>
+          </div>
+          <div class="pad-bank">
+            <span class="bank-label">CREATE</span>
+            <div class="pads">
+              <button type="button" class="pad" data-cmd="shape"><i class="led"></i><span>shape</span></button>
+              <button type="button" class="pad" data-cmd="create"><i class="led"></i><span>create</span></button>
+              <button type="button" class="pad" data-cmd="redesign"><i class="led"></i><span>redesign</span></button>
+            </div>
+          </div>
+          <div class="pad-bank">
+            <span class="bank-label">EVALUATE</span>
+            <div class="pads">
+              <button type="button" class="pad" data-cmd="critique"><i class="led"></i><span>critique</span></button>
+              <button type="button" class="pad" data-cmd="audit"><i class="led"></i><span>audit</span></button>
+              <button type="button" class="pad" data-cmd="anti-slop"><i class="led"></i><span>anti-slop</span></button>
+            </div>
+          </div>
+          <div class="pad-bank">
+            <span class="bank-label">HARDEN</span>
+            <div class="pads">
+              <button type="button" class="pad" data-cmd="polish"><i class="led"></i><span>polish</span></button>
+              <button type="button" class="pad" data-cmd="optimize"><i class="led"></i><span>optimize</span></button>
+              <button type="button" class="pad" data-cmd="harden"><i class="led"></i><span>harden</span></button>
+              <button type="button" class="pad" data-cmd="onboard"><i class="led"></i><span>onboard</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="fader-deck">
+          <div class="fader-group">
+            <span class="bank-label">REFINE</span>
+            <div class="faders">
+              <label class="fader"><i class="led on"></i><input type="range" min="0" max="100" value="75" data-cmd="typeset" aria-label="typeset" /><span>typeset</span></label>
+              <label class="fader"><i class="led"></i><input type="range" min="0" max="100" value="25" data-cmd="layout" aria-label="layout" /><span>layout</span></label>
+              <label class="fader"><i class="led"></i><input type="range" min="0" max="100" value="25" data-cmd="colorize" aria-label="colorize" /><span>colorize</span></label>
+              <label class="fader"><i class="led"></i><input type="range" min="0" max="100" value="25" data-cmd="animate" aria-label="animate" /><span>animate</span></label>
+              <label class="fader"><i class="led"></i><input type="range" min="0" max="100" value="25" data-cmd="delight" aria-label="delight" /><span>delight</span></label>
+            </div>
+          </div>
+          <div class="fader-group">
+            <span class="bank-label">SIMPLIFY</span>
+            <div class="faders">
+              <label class="fader"><i class="led"></i><input type="range" min="0" max="100" value="25" data-cmd="distill" aria-label="distill" /><span>distill</span></label>
+              <label class="fader"><i class="led"></i><input type="range" min="0" max="100" value="25" data-cmd="clarify" aria-label="clarify" /><span>clarify</span></label>
+              <label class="fader"><i class="led"></i><input type="range" min="0" max="100" value="25" data-cmd="adapt" aria-label="adapt" /><span>adapt</span></label>
+            </div>
+          </div>
+        </div>
       </section>
       <section id="lab">
         <div class="bar">
@@ -100,6 +179,36 @@
         <div class="copy"><code id="prompt"></code><button>Copy</button></div>
         <p id="announcement" role="status"></p>
       </section>
+      <section id="context">
+        <small>Persistent Product Context</small>
+        <h2>Tell it what matters to your users.</h2>
+        <p>
+          Run <code>$ux-studio init</code> once. It asks the right questions, detects your engine
+          (React, Next, Vue, Vanilla, Three.js, Unity WebGL), saves everything in
+          <code>PRODUCT.md</code>, and reads it before every design task.
+        </p>
+        <div class="product-card">
+          <div class="product-card-head">
+            <span>PRODUCT.md</span>
+            <span>Markdown</span>
+          </div>
+          <pre><code>## Users
+People responding to service outages, often on a phone.
+
+## Engine &amp; Stack
+Next.js + Tailwind (detected automatically — no rewrite).
+
+## Accessibility &amp; Inclusion
+Keep alerts readable on small screens with WCAG AA contrast.</code></pre>
+        </div>
+        <div class="read-by">
+          <span>READ BY</span>
+          <span class="pill"><i class="led"></i> polish</span>
+          <span class="pill"><i class="led"></i> audit</span>
+          <span class="pill"><i class="led on"></i> layout</span>
+          <span class="pill"><i class="led"></i> create</span>
+        </div>
+      </section>
       <section id="install">
         <small>Getting started</small>
         <h2>Use it in Codex.</h2>
@@ -126,6 +235,6 @@
         <a href="UX-Studio.pdf">Read the full guide ↗</a>
       </section>
     </main>
-    <footer>UX Studio · Daniel Rodrigues <a href="#">Back to top ↑</a></footer>
+    <footer>UX Studio · Desenvolvida por Daniel Rodrigues <a href="#">Back to top ↑</a></footer>
   </body>
 </html>
