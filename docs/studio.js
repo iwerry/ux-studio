@@ -1265,18 +1265,30 @@ playback();
   slider.addEventListener("input", () => updateSplit(slider.value));
   updateSplit(slider.value);
 
+  const statusEl = document.getElementById("hc-status");
+  const barEl = document.getElementById("hc-after-bar");
+
   const presets = {
     polish: {
-      title: "Ship the launch plan by Friday.",
-      copy: "Owners, dependencies, and decisions in one view."
+      title: "Ship interfaces users finish in one pass.",
+      copy: "Tactile depth, verified contrast, and stack-native code.",
+      status: "WCAG AA · 60fps",
+      bar: "96%",
+      split: "52"
     },
     distill: {
-      title: "Launch plan · Friday",
-      copy: "3 blockers left. 8 of 11 decisions closed."
+      title: "One clear metric. Zero card clutter.",
+      copy: "Stripped 4 redundant wrappers; signal clarity up +48%.",
+      status: "Signal +48%",
+      bar: "99%",
+      split: "30"
     },
     clarify: {
       title: "Confirm launch readiness by Friday.",
-      copy: "Assign remaining owners before final sign-off."
+      copy: "Direct action label, clear owner, zero ambiguity.",
+      status: "0 Ambiguity",
+      bar: "94%",
+      split: "68"
     }
   };
 
@@ -1294,7 +1306,80 @@ playback();
       if (data && titleEl && copyEl) {
         titleEl.textContent = data.title;
         copyEl.textContent = data.copy;
+        if (statusEl) statusEl.innerHTML = `<i class="led on"></i> ${data.status}`;
+        if (barEl) barEl.style.width = data.bar;
+        slider.value = data.split;
+        updateSplit(data.split);
       }
     });
   });
+})();
+
+
+// Dynamic Canvas 2D Ambient Particle-Wave Background
+(() => {
+  const canvas = document.getElementById("bg-canvas");
+  if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let w = (canvas.width = window.innerWidth);
+  let h = (canvas.height = window.innerHeight);
+  const pointer = { x: w * 0.5, y: h * 0.35 };
+
+  window.addEventListener("resize", () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  });
+  window.addEventListener("pointermove", (e) => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+  }, { passive: true });
+
+  const nodes = Array.from({ length: 42 }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    vx: (Math.random() - 0.5) * 0.35,
+    vy: (Math.random() - 0.5) * 0.35,
+    r: 1.2 + Math.random() * 1.8
+  }));
+
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.x += a.vx;
+      a.y += a.vy;
+      if (a.x < 0 || a.x > w) a.vx *= -1;
+      if (a.y < 0 || a.y > h) a.vy *= -1;
+
+      const dxp = pointer.x - a.x;
+      const dyp = pointer.y - a.y;
+      const distP = Math.hypot(dxp, dyp);
+      if (distP < 180) {
+        a.x -= dxp * 0.002;
+        a.y -= dyp * 0.002;
+      }
+
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(45, 212, 191, 0.45)";
+      ctx.fill();
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 135) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `rgba(45, 212, 191, ${(1 - d / 135) * 0.16})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 })();

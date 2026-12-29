@@ -1513,3 +1513,49 @@ header nav {
   align-items: center;
   gap: 1.15rem;
 }
+
+
+/* Canvas 2D Ambient Background & Dark Hero Pills */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.hc-desc {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.hc-before .hc-desc {
+  color: #57534e;
+}
+
+.hc-after .hc-desc {
+  color: #cbd5e1;
+}
+
+.hc-after .hc-bar span {
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-pills {
+  background: rgba(15, 23, 42, 0.85) !important;
+  border-color: rgba(45, 212, 191, 0.25) !important;
+}
+
+.hero-pills .pill {
+  color: #94a3b8 !important;
+}
+
+.hero-pills .pill.active {
+  background: #0b1318 !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(45, 212, 191, 0.45);
+}
