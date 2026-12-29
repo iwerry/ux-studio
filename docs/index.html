@@ -69,6 +69,7 @@
               <strong id="ux-score">42</strong><span class="score-max">/100</span>
             </div>
             <button type="button" id="auto-tune" class="pad" style="min-height:auto;padding:0.45rem 0.85rem;">⚡ Fix Slop</button>
+            <button type="button" id="console-reset" class="pad" style="min-height:auto;padding:0.45rem 0.75rem;">↺ Reset</button>
             <div class="score-bars">
               <span title="Hierarchy">H <b id="bar-h">40%</b></span>
               <span title="Contrast">C <b id="bar-c">45%</b></span>
@@ -118,19 +119,19 @@
           <div class="fader-group">
             <span class="bank-label">REFINE</span>
             <div class="faders">
-              <label class="fader"><i class="led on"></i><input type="range" min="0" max="100" value="75" data-cmd="typeset" aria-label="typeset" /><span>typeset</span></label>
-              <label class="fader"><i class="led"></i><input type="range" min="0" max="100" value="25" data-cmd="layout" aria-label="layout" /><span>layout</span></label>
-              <label class="fader"><i class="led"></i><input type="range" min="0" max="100" value="25" data-cmd="colorize" aria-label="colorize" /><span>colorize</span></label>
-              <label class="fader"><i class="led"></i><input type="range" min="0" max="100" value="25" data-cmd="animate" aria-label="animate" /><span>animate</span></label>
-              <label class="fader"><i class="led"></i><input type="range" min="0" max="100" value="25" data-cmd="delight" aria-label="delight" /><span>delight</span></label>
+              <label class="fader"><i class="led on"></i><input id="fader-typeset" name="typeset" type="range" min="0" max="100" value="75" data-cmd="typeset" aria-label="typeset" /><span>typeset</span></label>
+              <label class="fader"><i class="led"></i><input id="fader-layout" name="layout" type="range" min="0" max="100" value="25" data-cmd="layout" aria-label="layout" /><span>layout</span></label>
+              <label class="fader"><i class="led"></i><input id="fader-colorize" name="colorize" type="range" min="0" max="100" value="25" data-cmd="colorize" aria-label="colorize" /><span>colorize</span></label>
+              <label class="fader"><i class="led"></i><input id="fader-animate" name="animate" type="range" min="0" max="100" value="25" data-cmd="animate" aria-label="animate" /><span>animate</span></label>
+              <label class="fader"><i class="led"></i><input id="fader-delight" name="delight" type="range" min="0" max="100" value="25" data-cmd="delight" aria-label="delight" /><span>delight</span></label>
             </div>
           </div>
           <div class="fader-group">
             <span class="bank-label">SIMPLIFY</span>
             <div class="faders">
-              <label class="fader"><i class="led"></i><input type="range" min="0" max="100" value="25" data-cmd="distill" aria-label="distill" /><span>distill</span></label>
-              <label class="fader"><i class="led"></i><input type="range" min="0" max="100" value="25" data-cmd="clarify" aria-label="clarify" /><span>clarify</span></label>
-              <label class="fader"><i class="led"></i><input type="range" min="0" max="100" value="25" data-cmd="adapt" aria-label="adapt" /><span>adapt</span></label>
+              <label class="fader"><i class="led"></i><input id="fader-distill" name="distill" type="range" min="0" max="100" value="25" data-cmd="distill" aria-label="distill" /><span>distill</span></label>
+              <label class="fader"><i class="led"></i><input id="fader-clarify" name="clarify" type="range" min="0" max="100" value="25" data-cmd="clarify" aria-label="clarify" /><span>clarify</span></label>
+              <label class="fader"><i class="led"></i><input id="fader-adapt" name="adapt" type="range" min="0" max="100" value="25" data-cmd="adapt" aria-label="adapt" /><span>adapt</span></label>
             </div>
           </div>
         </div>

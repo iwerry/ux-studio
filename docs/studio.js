@@ -1152,6 +1152,7 @@ playback();
   updateScore();
 
   const autoTuneBtn = document.getElementById("auto-tune");
+  const resetConsoleBtn = document.getElementById("console-reset");
   if (autoTuneBtn) {
     autoTuneBtn.addEventListener("click", () => {
       faders.forEach((input) => {
@@ -1169,6 +1170,25 @@ playback();
       selectCommand("polish");
       updateScore();
       autoTuneBtn.textContent = "✓ 0 Slop · Ship-Ready";
+    });
+  }
+  if (resetConsoleBtn) {
+    resetConsoleBtn.addEventListener("click", () => {
+      activated.clear();
+      activated.add("typeset");
+      faders.forEach((input) => {
+        const isTypeset = input.dataset.cmd === "typeset";
+        input.value = isTypeset ? "75" : "25";
+        const led = input.parentElement?.querySelector(".led");
+        if (led) led.classList.toggle("on", isTypeset);
+      });
+      pads.forEach((p) => {
+        p.classList.remove("active");
+        const led = p.querySelector(".led");
+        if (led) led.classList.remove("on");
+      });
+      if (autoTuneBtn) autoTuneBtn.textContent = "⚡ Fix Slop";
+      updateScore();
     });
   }
 })();
