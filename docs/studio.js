@@ -5,12 +5,9 @@ let saved;
 try {
   saved = localStorage.getItem("ux-language");
 } catch {}
-const lang = [
-  params.get("lang"),
-  saved,
-  navigator.language.slice(0, 2),
-  "en",
-].find((l) => languages.includes(l));
+const lang = [params.get("lang"), saved, "en"].find((l) =>
+  languages.includes(l),
+);
 const locale = ["pt-BR", "en-US", "es-ES"][languages.indexOf(lang)];
 function t(value) {
   const parts = value.split("|");
@@ -27,6 +24,11 @@ const tagline =
   "Design de produto para Codex|Product design for Codex|Diseño de producto para Codex";
 document.title = "UX Studio — " + t(tagline);
 put(".hero small", tagline);
+put(
+  "h1",
+  "Decisões melhores.<br>Interfaces melhores.|Better decisions.<br>Better interfaces.|Mejores decisiones.<br>Mejores interfaces.",
+);
+$("h1").innerHTML = $("h1").textContent;
 put(
   ".hero p",
   "Experimente 35 comandos de UX e UI. Compare as versões e leve o comando para o seu projeto.|Try 35 UX and UI commands. Compare versions and take the prompt into your project.|Prueba 35 comandos de UX y UI. Compara versiones y lleva el comando a tu proyecto.",
@@ -894,7 +896,7 @@ function show(index) {
       button.dataset.command === select.value,
     );
   const active = tabs.querySelector("[aria-pressed=true]");
-  if (active) tabs.scrollLeft = active.offsetLeft - tabs.offsetLeft - 20;
+  if (active) active.title = t(demos[current].goal);
   const url = new URL(location.href);
   url.searchParams.set("lang", lang);
   url.searchParams.set("command", select.value);
@@ -917,6 +919,7 @@ demos.forEach((d, index) => {
   const button = document.createElement("button");
   button.dataset.command = d.name;
   button.textContent = d.name;
+  button.title = t(d.goal);
   button.onclick = () => show(index);
   tabs.append(button);
 });
