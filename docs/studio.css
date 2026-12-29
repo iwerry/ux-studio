@@ -1494,3 +1494,22 @@ button:focus-visible {
 .hc-after .hc-bar span {
   background: linear-gradient(90deg, #2dd4bf, #a3e635);
 }
+
+
+/* Clean Full-Bleed Sticky Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.9rem clamp(1.25rem, 4vw, 3rem);
+  gap: 1.5rem;
+}
+
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+}
