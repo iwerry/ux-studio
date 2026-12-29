@@ -1150,4 +1150,25 @@ playback();
   });
 
   updateScore();
+
+  const autoTuneBtn = document.getElementById("auto-tune");
+  if (autoTuneBtn) {
+    autoTuneBtn.addEventListener("click", () => {
+      faders.forEach((input) => {
+        input.value = "90";
+        const led = input.parentElement?.querySelector(".led");
+        if (led) led.classList.add("on");
+        if (input.dataset.cmd) activated.add(input.dataset.cmd);
+      });
+      pads.slice(0, 4).forEach((p) => {
+        p.classList.add("active");
+        const led = p.querySelector(".led");
+        if (led) led.classList.add("on");
+        if (p.dataset.cmd) activated.add(p.dataset.cmd);
+      });
+      selectCommand("polish");
+      updateScore();
+      autoTuneBtn.textContent = "✓ 0 Slop · Ship-Ready";
+    });
+  }
 })();
