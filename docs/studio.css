@@ -1411,3 +1411,86 @@ footer {
   color: #94a3b8;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
+
+
+/* Zero-Tolerance Dark Mode Contrast & Native Controls */
+:root {
+  color-scheme: dark;
+}
+
+select,
+option,
+input[type="search"],
+#prev,
+#next,
+#reset,
+#tabs button {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+select:focus-visible,
+input[type="search"]:focus-visible,
+button:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 2px;
+}
+
+#tabs button[aria-pressed="true"],
+#tabs button.active {
+  background-color: #2dd4bf;
+  color: #042f2e;
+  border-color: #2dd4bf;
+  font-weight: 600;
+}
+
+.copy {
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(45, 212, 191, 0.22);
+}
+
+.copy code {
+  color: #f8fafc !important;
+  background: transparent !important;
+}
+
+.copy button {
+  background: #2dd4bf !important;
+  color: #042f2e !important;
+  font-weight: 600;
+}
+
+/* Original UX Studio Dark Cyber-Organic Hero Card */
+.hc-after {
+  background: linear-gradient(155deg, #0b1318 0%, #0f172a 100%) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(45, 212, 191, 0.28);
+}
+
+.hc-after .hc-head,
+.hc-after .hc-foot {
+  color: #94a3b8;
+}
+
+.hc-after .hc-status {
+  color: #2dd4bf;
+}
+
+.hc-after p {
+  color: #cbd5e1;
+}
+
+.hc-after a {
+  color: #a3e635;
+  font-weight: 600;
+}
+
+.hc-after .hc-bar {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hc-after .hc-bar span {
+  background: linear-gradient(90deg, #2dd4bf, #a3e635);
+}
