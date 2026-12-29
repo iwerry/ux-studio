@@ -46,6 +46,7 @@ Choose the mode from the requested surface, not the product, and store it in `PR
 ## Core Principles
 
 - **The brief wins:** Honor pinned aesthetics, eras, materials, fonts, and palettes even when they conflict with a saturated-pattern warning.
+- **Creative synthesis, never copy:** Use references as structural and craft inspiration, never as literal clones. Always build on top with original creative direction, respecting the project's **existing Design System first** (or executing a full **rebranding** when requested).
 - **Refinement preserves; redesign replaces:** Refinement keeps incumbent identity, behavior, and copy. Redesign keeps product truth and constraints, but treats the old look as evidence and anti-reference.
 - **Proactive Creative Tech:** Never wait for the user to ask for motion, depth, 3D/WebGL, layered shadows, parallax, or micro-interactions. Think like a Creative Technologist + UX/UI Director: propose and ship premium craft automatically (full 3D/parallax/kinetic energy on `Persuade` and `Experience`; crisp tactile depth and purposeful micro-interactions on `Operate` and `Read`, always respecting `prefers-reduced-motion`).
 - **Auto-Refine Quality Gate (90+/100):** Never stop at a mediocre first draft. Automatically run an internal Refine Loop (`typeset` → `layout` → `colorize` → `animate` → `delight` → `distill` → `clarify` → `polish`) until Hierarchy, Contrast, Clarity, and Craft all reach **90+/100** before delivering—without waiting for the user to ask.
