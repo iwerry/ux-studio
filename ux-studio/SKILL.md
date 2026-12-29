@@ -34,6 +34,21 @@ Load only the references needed for the task.
 3. **Deliver at the right level**: Preserve the stack and valid behavior. Planning, critique and audit produce analysis unless implementation is requested. Connect all controls to real outcomes.
 4. **Verify & anti-slop**: Inspect the result in its destination format. Apply a focused anti-slop review, verify meaningful behaviors (keyboard, focus, contrast, responsive layout) and correct in-scope problems. State actual checks, fictional data and remaining verification limits.
 
+## Surface Modes
+
+Choose the mode from the requested surface, not the product, and store it in `PRODUCT.md` or the surface brief:
+
+- **Persuade:** the visitor decides and acts (landing pages, marketing, pricing); ship real imagery when the brief needs it.
+- **Operate:** the visitor completes a task (apps, dashboards, tools); scanability, consistency, and the real usage scene lead.
+- **Read:** the visitor understands something (docs, articles, docs index); structure for comprehension first.
+- **Experience:** the visitor is inside the work (portfolios, galleries, showcases); the artifact leads and chrome recedes.
+
+## Core Principles
+
+- **The brief wins:** Honor pinned aesthetics, eras, materials, fonts, and palettes even when they conflict with a saturated-pattern warning.
+- **Refinement preserves; redesign replaces:** Refinement keeps incumbent identity, behavior, and copy. Redesign keeps product truth and constraints, but treats the old look as evidence and anti-reference.
+- **Craft floor & rubric:** Read [Craft Floor](references/craft-floor.md) before any UI edit, and use [Critique Rubric](references/critique-rubric.md) for structured UX reviews.
+
 ## Command groups
 
 - **System**: `init`, `extract`, `document`, `live`, `generate`
