@@ -1312,3 +1312,102 @@ header #language {
   font-size: 0.9rem;
   line-height: 1.45;
 }
+
+
+/* UX Studio Dark Cyber-Organic Brand Theme */
+body {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(0, 194, 184, 0.14), transparent 42%),
+    radial-gradient(circle at 82% 28%, rgba(163, 230, 53, 0.08), transparent 38%),
+    #060a0c;
+  color: #e2e8f0;
+}
+
+header {
+  background: rgba(6, 10, 12, 0.78);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+header a,
+.brand {
+  color: #f8fafc;
+}
+
+.hero small,
+#console small,
+#context small,
+#install small {
+  color: #2dd4bf;
+}
+
+.hero h1,
+#console h2,
+#context h2,
+#install h2,
+#lab h2 {
+  color: #f8fafc;
+}
+
+.hero p,
+#context p,
+#install p,
+#hint {
+  color: #94a3b8;
+}
+
+#console {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(45, 212, 191, 0.18);
+  backdrop-filter: blur(14px);
+}
+
+.pad {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 3px 0 #020617, 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.pad:hover,
+.pad.active {
+  color: #f8fafc;
+  border-color: #2dd4bf;
+}
+
+.score-pill,
+.read-by .pill {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: rgba(45, 212, 191, 0.25);
+}
+
+.score-bars,
+.score-bars b {
+  color: #cbd5e1;
+}
+
+.bank-label {
+  background: rgba(45, 212, 191, 0.12);
+  color: #5eead4;
+}
+
+.product-card {
+  background: #0b1116;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.product-card-head {
+  background: #0f172a;
+  color: #94a3b8;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.product-card pre {
+  color: #e2e8f0;
+}
+
+footer {
+  color: #94a3b8;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
