@@ -1244,3 +1244,57 @@ playback();
     });
   });
 })();
+
+
+// Interactive Hero Before/After Split-Slider
+(() => {
+  const slider = document.getElementById("hero-slider");
+  const after = document.getElementById("hc-after");
+  const divider = document.getElementById("hc-divider");
+  const titleEl = document.getElementById("hc-after-title");
+  const copyEl = document.getElementById("hc-after-copy");
+  const pills = document.querySelectorAll(".hero-pills .pill");
+
+  if (!slider || !after || !divider) return;
+
+  const updateSplit = (val) => {
+    after.style.clipPath = `inset(0 0 0 ${val}%)`;
+    divider.style.left = `${val}%`;
+  };
+
+  slider.addEventListener("input", () => updateSplit(slider.value));
+  updateSplit(slider.value);
+
+  const presets = {
+    polish: {
+      title: "Ship the launch plan by Friday.",
+      copy: "Owners, dependencies, and decisions in one view."
+    },
+    distill: {
+      title: "Launch plan · Friday",
+      copy: "3 blockers left. 8 of 11 decisions closed."
+    },
+    clarify: {
+      title: "Confirm launch readiness by Friday.",
+      copy: "Assign remaining owners before final sign-off."
+    }
+  };
+
+  pills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      pills.forEach((p) => {
+        p.classList.remove("active");
+        const led = p.querySelector(".led");
+        if (led) led.classList.remove("on");
+      });
+      pill.classList.add("active");
+      const led = pill.querySelector(".led");
+      if (led) led.classList.add("on");
+      const data = presets[pill.dataset.preset];
+      if (data && titleEl && copyEl) {
+        titleEl.textContent = data.title;
+        copyEl.textContent = data.copy;
+      }
+    });
+  });
+})();
