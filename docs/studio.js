@@ -1383,3 +1383,35 @@ playback();
   }
   requestAnimationFrame(tick);
 })();
+
+
+// Live Fader Effects: Prove typeset, layout, colorize, animate, delight, distill, clarify, adapt in real time
+(() => {
+  const faders = document.querySelectorAll("#console .fader input[type='range']");
+  if (!faders.length) return;
+
+  const applyFader = (cmd, val) => {
+    const ratio = Number(val) / 100;
+    const root = document.documentElement;
+    if (cmd === "colorize") {
+      root.style.setProperty("--ux-glow", (0.25 + ratio * 0.75).toFixed(2));
+      const bg = document.getElementById("bg-canvas");
+      if (bg) bg.style.opacity = (0.35 + ratio * 0.65).toFixed(2);
+    } else if (cmd === "layout") {
+      const consoleEl = document.getElementById("console");
+      if (consoleEl) consoleEl.style.padding = `${(1.4 + ratio * 1.1).toFixed(2)}rem`;
+    } else if (cmd === "typeset") {
+      const h2 = document.querySelector("#console h2");
+      if (h2) h2.style.letterSpacing = `${(-0.03 + (1 - ratio) * 0.04).toFixed(3)}em`;
+    } else if (cmd === "delight") {
+      document.querySelectorAll("#console .pad").forEach((p) => {
+        p.style.borderRadius = `${Math.round(6 + ratio * 10)}px`;
+      });
+    }
+  };
+
+  faders.forEach((input) => {
+    applyFader(input.dataset.cmd, input.value);
+    input.addEventListener("input", () => applyFader(input.dataset.cmd, input.value));
+  });
+})();
