@@ -267,10 +267,18 @@ Keep alerts readable on small screens with WCAG AA contrast.</code></pre>
         <p>
           With Git installed, run this in a working directory in your terminal.
         </p>
-        <select id="os" aria-label="Operating system">
-          <option>Windows · PowerShell</option>
-          <option>macOS / Linux</option>
-        </select>
+        <div class="install-controls" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-bottom:0.75rem;">
+          <select id="os" aria-label="Operating system">
+            <option>Windows · PowerShell</option>
+            <option>macOS / Linux</option>
+          </select>
+          <select id="install-method" aria-label="Clone method">
+            <option value="https">HTTPS</option>
+            <option value="ssh">SSH</option>
+            <option value="gh">GitHub CLI</option>
+          </select>
+          <a class="pad" style="min-height:auto;padding:0.5rem 0.9rem;text-decoration:none;" href="https://github.com/iwerry/ux-studio/archive/refs/heads/main.zip" download>⬇ Download ZIP</a>
+        </div>
         <div class="copy"><code id="shell"></code><button>Copy</button></div>
         <p>Start a chat in your project and send the command with your goal.</p>
         <div class="copy">

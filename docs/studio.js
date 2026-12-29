@@ -1415,3 +1415,30 @@ playback();
     input.addEventListener("input", () => applyFader(input.dataset.cmd, input.value));
   });
 })();
+
+
+// Clone Method Switcher (HTTPS / SSH / GitHub CLI)
+(() => {
+  const methodEl = document.getElementById("install-method");
+  const shellEl = document.getElementById("shell");
+  if (!methodEl || !shellEl) return;
+
+  const cloneCmds = {
+    https: "git clone https://github.com/iwerry/ux-studio.git",
+    ssh: "git clone git@github.com:iwerry/ux-studio.git",
+    gh: "gh repo clone iwerry/ux-studio"
+  };
+
+  const syncClone = () => {
+    const cmd = cloneCmds[methodEl.value] || cloneCmds.https;
+    const lines = shellEl.textContent.split("\n");
+    if (lines.length > 0) {
+      lines[0] = cmd;
+      shellEl.textContent = lines.join("\n");
+    }
+  };
+
+  methodEl.addEventListener("change", syncClone);
+  const osEl = document.getElementById("os");
+  if (osEl) osEl.addEventListener("change", () => setTimeout(syncClone, 0));
+})();
